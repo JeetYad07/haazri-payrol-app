@@ -29,6 +29,21 @@ export async function ownerSignOut() {
   jar.delete({ name: OWNER_COOKIE, path: '/owner' });
   redirect('/owner/login');
 }
+export async function changeOwnerPassword(_: Result, form: FormData): Promise<Result> {
+  const { id } = await requireOwner();
+  const current = String(form.get('current') ?? ''), next = String(form.get('next') ?? '');
+  const user = (await panel.query('SELECT email, password_hash FROM panel_user WHERE id = $1', [id])).rows[0];
+  const check = await verify(panel, `owner:${user.email}`, current, user.password_hash);
+  if (check === 'blocked') return { ok: false, message: TOO_MANY };
+  if (check === 'wrong') return { ok: false, message: 'The current password is incorrect.' };
+  if (next.length < 10 || next.length > 200) return { ok: false, message: 'Use at least 10 characters.' };
+  if (next !== form.get('again')) return { ok: false, message: 'The new passwords do not match.' };
+  if (next === current) return { ok: false, message: 'Choose a password different from the current one.' };
+  // One statement, so the password never changes without signing the other devices out.
+  await panel.query('WITH changed AS (UPDATE panel_user SET password_hash = $2 WHERE id = $1 RETURNING id) DELETE FROM panel_session s USING changed WHERE s.user_id = changed.id AND s.token_hash <> $3',
+    [id, hashPassword(next), hashToken((await cookies()).get(OWNER_COOKIE)!.value)]);
+  return { ok: true, message: 'Password changed. Other devices are signed out.' };
+}
 
 export async function addCompany(_: Result, form: FormData): Promise<Result> {
   await requireOwner();

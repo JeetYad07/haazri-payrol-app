@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS panel_session (
 );
 
 -- The panel role has no rights at all on workers, pay, attendance or payments.
-GRANT SELECT ON panel_user TO payroll_panel;
+GRANT SELECT, UPDATE (password_hash) ON panel_user TO payroll_panel;
 GRANT SELECT, INSERT, DELETE ON panel_session TO payroll_panel;
 GRANT SELECT (id, name, place, color, active, created_at), INSERT (name, place, color, settings), UPDATE (active) ON company TO payroll_panel;
 GRANT SELECT (id, company_id, email, name, role), INSERT (company_id, email, name, role, password_hash, must_change),
