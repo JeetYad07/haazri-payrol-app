@@ -34,6 +34,13 @@ test('a company admin cannot create another admin', async () => {
   await as(1);
   await expect(db.query("INSERT INTO app_user (company_id, email, name, role, password_hash) VALUES (1,'x@x.example','X','admin','x')")).rejects.toThrow(/row-level security/);
 });
+test('the owner panel can change its password but not its email', async () => {
+  const panel = new pg.Client({ connectionString: PANEL_URL });
+  await panel.connect();
+  await expect(panel.query('UPDATE panel_user SET password_hash = password_hash')).resolves.toBeTruthy();
+  await expect(panel.query('UPDATE panel_user SET email = email')).rejects.toThrow(/permission denied/);
+  await panel.end();
+});
 test.each(['employee', 'salary_rate', 'attendance', 'payroll_run', 'payroll_item', 'payment', 'deposit', 'correction', 'cancellation'])('the owner panel cannot read %s', async (t) => {
   const panel = new pg.Client({ connectionString: PANEL_URL });
   await panel.connect();

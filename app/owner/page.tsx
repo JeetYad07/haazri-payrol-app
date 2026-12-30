@@ -20,7 +20,7 @@ export default async function Page() {
   return (
     <div style={{ '--cloth': '#17233f' } as CSSProperties}>
       <header className="top"><div><strong>Haazri owner panel</strong><span>Client companies</span></div>
-        <form action={ownerSignOut}><span>{owner.name}</span><button>Sign out</button></form></header>
+        <form action={ownerSignOut}><a href="/owner/password" title="Change password">{owner.name}</a><button>Sign out</button></form></header>
       <main className="page">
         <h1>Companies</h1>
         <p>You can manage accounts here. Workers, attendance and pay belong to each company and are not available in this panel.</p>

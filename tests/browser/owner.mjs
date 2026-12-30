@@ -24,6 +24,15 @@ try{
  await li.locator('button:text("Resume company")').click();await li.locator('.good:text("Active")').waitFor();
  await login(c,'/admin/login','client@demo.example','my-own-password');await c.waitForURL('**/attendance');ok('resumed client can sign in',true);
  await li.locator('button:text("Reset password")').first().click();await li.locator('text=Temporary password').waitFor();await c.goto(B+'/attendance');ok('reset signs the user out',c.url().endsWith('/login'),c.url());
+ const o2=await np();await login(o2,'/owner/login','owner@haazri.example','demo-owner');await o2.waitForSelector('h1:text("Companies")');
+ const set=async(x,y,z,msg)=>{await o.fill('[name=current]',x);await o.fill('[name=next]',y);await o.fill('[name=again]',z);await o.click('button.primary');await o.waitForSelector(`text=${msg}`);};
+ await o.click('a:text("Product owner")');await o.waitForURL('**/owner/password');await set('not-my-password','new-owner-pass','new-owner-pass','current password is incorrect');ok('wrong current password refused',true);
+ await set('demo-owner','new-owner-pass','new-owner-pasS','do not match');ok('mistyped new password refused',true);
+ await set('demo-owner','new-owner-pass','new-owner-pass','Password changed.');await o.screenshot({path:out+'/owner-password.png',fullPage:true});
+ await o.goto(B+'/owner');ok('owner stays signed in here',await o.locator('h1:text("Companies")').count()===1);
+ await o2.goto(B+'/owner');ok('other device is signed out',o2.url().endsWith('/owner/login'),o2.url());
+ await login(o2,'/owner/login','owner@haazri.example','demo-owner');await o2.waitForSelector('text=incorrect');ok('old owner password refused',true);
+ await login(o2,'/owner/login','owner@haazri.example','new-owner-pass');await o2.waitForSelector('h1:text("Companies")');ok('new owner password works',true);
  ok('no page errors',!errs.length,errs.join());
 }catch(e){f++;console.log('FAIL',e.message);}
 await b.close();console.log('failures:',f);process.exit(f?1:0);
