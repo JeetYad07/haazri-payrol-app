@@ -1,7 +1,7 @@
-/* Layout follows design-ui-ux, with one standard typeface and neutral surfaces. --cloth is the company's own colour. */
+/* Layout follows design-ui-ux, with one standard typeface. --cloth is the company's own colour, and the surfaces are light tints of it. */
 :root {
-  --cloth: #1d4fa8; --deep: color-mix(in srgb, var(--cloth) 78%, black);
-  --paper: #f6f7f9; --low: #f8f9fb; --mid: #eceef2; --card: #fff; --ink: #1a1f2b; --soft: #566072; --rule: #dde1e8; --line: #858e9d;
+  --cloth: #1d4fa8;
+  --card: #fff; --ink: #1a1f2b; --soft: #566072; --line: #858e9d;
   --green: #17693a; --green-bg: #e6f5eb; --amber: #92500a; --amber-bg: #fdf1dc; --red: #b42318; --red-bg: #fdeceb;
   --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --pad: clamp(1rem, 2vw, 1.5rem);
@@ -13,8 +13,12 @@
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 14px/1.5 var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
-/* The company's colour is set below the root, so its darker shade is worked out again there. */
-body, body > div { --deep: color-mix(in srgb, var(--cloth) 78%, black); }
+/* The company's colour is set below the root, so its shades are worked out again there. */
+body, body > div {
+  --deep: color-mix(in srgb, var(--cloth) 78%, black); --paper: color-mix(in srgb, var(--cloth) 5%, #fbfbfc); --low: color-mix(in srgb, var(--cloth) 6%, white);
+  --mid: color-mix(in srgb, var(--cloth) 12%, white); --rule: color-mix(in srgb, var(--cloth) 20%, #f1f2f4);
+}
+body > div { min-height: 100vh; background: var(--paper); }
 h1, h2 { margin: 0; font-family: var(--font); letter-spacing: -.01em; line-height: 1.3; }
 h1 { font-size: 1.6rem; font-weight: 700; } h2 { font-size: 1.2rem; font-weight: 600; }
 p { margin: .4rem 0; max-width: 72ch; }
@@ -114,6 +118,9 @@ table { border-collapse: collapse; }
 .companies td:nth-of-type(1), .companies td:nth-of-type(3), .companies thead th:nth-child(2), .companies thead th:nth-child(4) { padding-left: 1.5rem; text-align: left; } .companies .paused { --c: var(--amber); --b: var(--amber-bg); --t: #6f3c06; }
 .acts > button { min-height: 32px; margin-left: .35rem; padding: .2rem .7rem; font-size: .85rem; } .three .icon { color: var(--soft) !important; } .three > :first-child .icon { color: var(--green) !important; } .three > :last-child .icon { color: var(--amber) !important; }
 .login { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: .6rem 0; border-top: 1px solid var(--rule); } .login .form { margin: 0; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: .4rem; margin: 0; padding: 0; border: 0; } .swatches legend { margin-bottom: .3rem; padding: 0; font-weight: 600; }
+.form .swatches label { position: relative; display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .3rem .6rem; border: 1px solid var(--rule); border-radius: 8px; font-weight: 500; } .swatches label:hover { background: var(--low); } .swatches span { flex: none; width: 22px; height: 22px; border-radius: 6px; }
+.swatches input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .form .swatches label:has(:checked) { border-color: var(--deep); box-shadow: 0 0 0 1px var(--deep); background: var(--low); font-weight: 600; } .swatches label:has(:focus-visible) { outline: 2px solid var(--deep); outline-offset: 3px; }
 dialog { width: min(480px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); color: var(--ink); font: 400 14px/1.5 var(--font); text-align: left; white-space: normal; overflow-y: auto; } dialog::backdrop { background: rgb(20 26 40 / .45); }
 .dialog { padding: 1.25rem 1.5rem 1.5rem; } .dialog .form { max-width: none; } .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; } .dialog-head button { flex: none; }
 .profile { max-width: 900px; margin: 0 auto; } .title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; } .profile section { margin-top: 1.5rem; }

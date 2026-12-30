@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { addCompany, ownerSignOut, removeRates, resetPassword, saveRates, setActive } from '@/app/owner/actions';
 import { ActionForm } from '@/components/action-form';
+import { ColorPicker } from '@/components/color-picker';
 import { Dialog } from '@/components/dialog';
 import { Icon } from '@/components/icon';
 import { Stat } from '@/components/stat';
@@ -49,7 +50,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
               <ActionForm action={addCompany} button="Create company">
                 <label>Company name<input name="company" required maxLength={120} /></label>
                 <label>Address<input name="place" required maxLength={120} /></label>
-                <label>Register colour<select name="color">{COLORS.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
+                <ColorPicker value={COLORS[0][0]} />
                 <label>Admin&apos;s name<input name="name" required maxLength={120} /></label>
                 <label>Admin&apos;s email<input name="email" type="email" required maxLength={120} /></label>
               </ActionForm></Dialog></div></div>

@@ -1,8 +1,8 @@
 import { addAuditor, saveAuditor, saveSettings } from '@/app/actions';
 import { ActionForm } from '@/components/action-form';
+import { ColorPicker } from '@/components/color-picker';
 import { RateTable } from '@/components/rate-table';
 import { requireAdmin } from '@/lib/auth';
-import { COLORS } from '@/lib/colors';
 import { forCompany } from '@/lib/db';
 import { currentAndNext, loadRates } from '@/lib/rates';
 
@@ -22,7 +22,7 @@ export default async function Page() {
         <section className="card"><h2>Company and pay rules</h2><ActionForm action={saveSettings} button="Save settings">
           <label>Company name<input name="name" defaultValue={user.company_name} required maxLength={120} /></label>
           <label>Address<input name="place" defaultValue={user.place} required maxLength={120} /></label>
-          <label>Register colour<select name="color" defaultValue={user.color}>{COLORS.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
+          <ColorPicker key={user.color} value={user.color} preview />
           <label>Weekly off<select name="weeklyOff" defaultValue={s.weeklyOff}>{DAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}</select></label>
           {num('shiftHours', 'Hours in a shift', s.shiftHours, '0.5')}
           {num('otMultiplier', 'Overtime rate (times normal pay)', s.otMultiplier, '0.1')}
