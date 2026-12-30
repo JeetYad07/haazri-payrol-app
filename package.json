@@ -1,0 +1,36 @@
+{
+  "name": "attendance-payroll",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node scripts/db.mjs start && npm run dev",
+    "dev": "next dev -H 127.0.0.1 -p 3100",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3100",
+    "start:online": "next start -H 0.0.0.0 -p ${PORT:-10000}",
+    "db:start": "node scripts/db.mjs start",
+    "db:stop": "node scripts/db.mjs stop",
+    "db:reset": "node scripts/db.mjs start && node scripts/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "node scripts/browser-tests.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.1",
+    "next": "^16.5.3",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

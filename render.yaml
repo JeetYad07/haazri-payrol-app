@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: haazri-demo
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: "off" # the GitHub pipeline deploys, after tests pass
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:online
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_VERSION, value: "24" }
+      - { key: COOKIE_SECURE, value: "true" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: PANEL_URL, sync: false }
