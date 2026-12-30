@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { signOut } from '@/app/actions';
 import { Icon } from '@/components/icon';
 import { Nav } from '@/components/nav';
@@ -8,7 +8,7 @@ import { dayName, monthName } from '@/lib/format';
 export default async function Layout({ children }: { children: ReactNode }) {
   const user = await requireUser();
   return (
-    <div style={{ '--cloth': user.color } as CSSProperties}>
+    <div>
       <header className="top">
         <span className="logo"><Icon name="register" /></span>
         <div><strong>{user.company_name}</strong><span>{user.place}</span></div>

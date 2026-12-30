@@ -6,18 +6,19 @@ import { approveMonth, COMPANY_DEFAULTS } from '../lib/store.ts';
 import { daysOf, employedOn, weekday } from '../lib/payroll.ts';
 import { local, runSql, starter, UPGRADES } from './shared.ts';
 import { shiftMonth, thisMonth, today } from '../lib/format.ts';
+import { BRAND } from '../lib/brand.ts';
 
 
 const now = thisMonth(), previous = shiftMonth(now, -1), oldest = shiftMonth(now, -2);
 type Person = [string, string, 'monthly' | 'daily', number, string?];
-const companies: { name: string; place: string; color: string; key: string; settings: object; people: Person[] }[] = [
-  { name: 'Suryodaya Castings', place: 'Demo Industrial Estate, Shed 14', color: '#1d4fa8', key: 'suryodaya', settings: {}, people: [
+const companies: { name: string; place: string; key: string; settings: object; people: Person[] }[] = [
+  { name: 'Suryodaya Castings', place: 'Demo Industrial Estate, Shed 14', key: 'suryodaya', settings: {}, people: [
     ['Ramesh Kale', 'Furnace operator', 'monthly', 18000], ['Sunita Pawar', 'Quality checker', 'monthly', 16500],
     ['Imran Shaikh', 'Fitter', 'monthly', 22500], ['Vikas Jadhav', 'Helper', 'daily', 620],
     ['Lata Gaikwad', 'Packing', 'daily', 580], ['Mohan Yelve', 'Loader', 'daily', 600],
     ['Farida Khan', 'Packing', 'daily', 580], ['Dinesh More', 'Moulder', 'daily', 750],
     ['Asha Bhosale', 'Store keeper', 'monthly', 19000], ['Santosh Rane', 'Helper', 'daily', 620, `${previous}-11`]] },
-  { name: 'Neelam Garments', place: 'Demo Textile Park, Unit 3', color: '#14532d', key: 'neelam', settings: { otMultiplier: 1.5, weeklyOff: 5, shiftHours: 9 }, people: [
+  { name: 'Neelam Garments', place: 'Demo Textile Park, Unit 3', key: 'neelam', settings: { otMultiplier: 1.5, weeklyOff: 5, shiftHours: 9 }, people: [
     ['Kavita Rao', 'Line supervisor', 'monthly', 24000], ['Joseph Dsa', 'Cutter', 'daily', 700],
     ['Meena Kumari', 'Tailor', 'daily', 650], ['Salma Begum', 'Tailor', 'daily', 650], ['Arjun Nair', 'Ironing', 'daily', 560]] },
 ];
@@ -34,7 +35,7 @@ await db.query('BEGIN');
 await runSql(db, ['schema', ...UPGRADES]);
 for (const c of companies) {
   const settings = { ...COMPANY_DEFAULTS, ...c.settings };
-  const id = (await db.query('INSERT INTO company (name, place, color, settings) VALUES ($1,$2,$3,$4) RETURNING id', [c.name, c.place, c.color, settings])).rows[0].id;
+  const id = (await db.query('INSERT INTO company (name, place, color, settings) VALUES ($1,$2,$3,$4) RETURNING id', [c.name, c.place, BRAND, settings])).rows[0].id;
   const adminPassword = starter('demo-admin'), auditorPassword = starter('demo-audit');
   logins.push(`Admin         admin@${c.key}.example   ${adminPassword}`, `Auditor       auditor@${c.key}.example   ${auditorPassword}`);
   const admin = (await db.query(`INSERT INTO app_user (company_id, email, name, password_hash, role) VALUES ($1,$2,'Demo Owner',$3,'admin') RETURNING id`,

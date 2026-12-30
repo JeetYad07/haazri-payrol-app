@@ -3,7 +3,8 @@ import { randomBytes } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { hashToken, validMonth } from '@/lib/auth';
-import { attempt, color, email, number, paise, temporaryPassword, text, type Result } from '@/lib/form';
+import { BRAND } from '@/lib/brand';
+import { attempt, email, number, paise, temporaryPassword, text, type Result } from '@/lib/form';
 import { monthName, thisMonth } from '@/lib/format';
 import { OWNER_COOKIE, panel, requireOwner } from '@/lib/owner';
 import { TOO_MANY, verify } from '@/lib/guard';
@@ -48,7 +49,7 @@ export async function changeOwnerPassword(_: Result, form: FormData): Promise<Re
 export async function addCompany(_: Result, form: FormData): Promise<Result> {
   await requireOwner();
   return attempt(async () => {
-    const company = [text(form, 'company', 'the company name'), text(form, 'place', 'the address'), color(form), COMPANY_DEFAULTS];
+    const company = [text(form, 'company', 'the company name'), text(form, 'place', 'the address'), BRAND, COMPANY_DEFAULTS];
     const admin = text(form, 'name', "the admin's name"), address = email(form), password = temporaryPassword();
     const db = await panel.connect();
     try {

@@ -6,7 +6,7 @@ import { COOKIE, hashToken, currentUser, requireAdmin, validMonth } from '@/lib/
 import { cancelEntry, correct, type Change as Fix } from '@/lib/corrections';
 import { forCompany, pool } from '@/lib/db';
 import { rupees, today } from '@/lib/format';
-import { attempt, color as readColor, date, email as readEmail, isDay, number, paise, pastDate, temporaryPassword, text, type Result } from '@/lib/form';
+import { attempt, date, email as readEmail, isDay, number, paise, pastDate, temporaryPassword, text, type Result } from '@/lib/form';
 import { TOO_MANY, verify } from '@/lib/guard';
 import { hashPassword } from '@/lib/password';
 import { SECURE_COOKIES } from '@/lib/pg';
@@ -176,7 +176,6 @@ export async function changeRate(_: Result, form: FormData): Promise<Result> {
 export async function saveSettings(_: Result, form: FormData): Promise<Result> {
   const user = await requireAdmin();
   return attempt(async () => {
-    const color = readColor(form);
     const settings: CompanySettings = {
       shiftHours: number(form, 'shiftHours', 'Shift hours', 1, 24),
       weeklyOff: number(form, 'weeklyOff', 'Weekly off', 0, 6),
@@ -185,7 +184,7 @@ export async function saveSettings(_: Result, form: FormData): Promise<Result> {
     const name = text(form, 'name', 'the company name'), place = text(form, 'place', 'the address');
     await forCompany(user, async (db) => {
       await holdCompany(db, user.company_id);
-      await db.query('UPDATE company SET name = $2, place = $3, color = $4, settings = $5 WHERE id = $1', [user.company_id, name, place, color, settings]);
+      await db.query('UPDATE company SET name = $2, place = $3, settings = $4 WHERE id = $1', [user.company_id, name, place, settings]);
     });
     return 'Settings saved. Approved months keep their old rules.';
   });

@@ -28,11 +28,6 @@ export const email = (f: FormData) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) throw new UserError('Enter a valid email.');
   return v;
 };
-export const color = (f: FormData) => {
-  const v = text(f, 'color', 'a colour');
-  if (!/^#[0-9a-f]{6}$/.test(v)) throw new UserError('Choose a colour.');
-  return v;
-};
 export const number = (f: FormData, name: string, label: string, min: number, max: number) => {
   const raw = String(f.get(name) ?? '').trim();
   const v = Number(raw);
