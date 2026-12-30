@@ -11,7 +11,7 @@ import { shiftMonth, thisMonth, today } from '../lib/format.ts';
 const now = thisMonth(), previous = shiftMonth(now, -1), oldest = shiftMonth(now, -2);
 type Person = [string, string, 'monthly' | 'daily', number, string?];
 const companies: { name: string; place: string; color: string; key: string; settings: object; people: Person[] }[] = [
-  { name: 'Suryodaya Castings', place: 'Demo Industrial Estate, Shed 14', color: '#9a3412', key: 'suryodaya', settings: {}, people: [
+  { name: 'Suryodaya Castings', place: 'Demo Industrial Estate, Shed 14', color: '#1d4fa8', key: 'suryodaya', settings: {}, people: [
     ['Ramesh Kale', 'Furnace operator', 'monthly', 18000], ['Sunita Pawar', 'Quality checker', 'monthly', 16500],
     ['Imran Shaikh', 'Fitter', 'monthly', 22500], ['Vikas Jadhav', 'Helper', 'daily', 620],
     ['Lata Gaikwad', 'Packing', 'daily', 580], ['Mohan Yelve', 'Loader', 'daily', 600],

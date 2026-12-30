@@ -98,7 +98,7 @@ export function Muster({ month, today, weeklyOff, editable, locked, workers }: {
                   <button disabled={!editable || d > today} onClick={() => fill(d)} aria-label={`Fill blanks on ${long(d)}`}><small>{LETTERS[weekday(d)]}</small>{Number(d.slice(8))}</button></th>)}
               </tr></thead>
               <tbody>{workers.map((w) => (
-                <tr key={w.id}><th scope="row">{w.name}<small>{w.code} · {w.trade}</small></th>
+                <tr key={w.id}><th scope="row">{w.name}<small>{w.code}, {w.trade}</small></th>
                   {days.map((d) => {
                     const e = get(w, d);
                     return <td key={d} className={weekday(d) === weeklyOff ? 'off' : undefined}>
@@ -134,7 +134,7 @@ export function Muster({ month, today, weeklyOff, editable, locked, workers }: {
             <div className="day-cols" aria-hidden="true"><span>Worker</span><span>Attendance</span><span>Overtime hours</span><span>Summary</span></div>
             <ul>{listed.map((w) => {
               const e = get(w, day), fixed = !open(w, day), noOt = fixed || !e || e.mark === 'A' || e.mark === 'L';
-              return <li key={w.id}><div>{w.name}<small>{w.code} · {w.trade}</small></div>
+              return <li key={w.id}><div>{w.name}<small>{w.code}, {w.trade}</small></div>
                 <div className="picks" role="group" aria-label={`Attendance for ${w.name}`}>
                   {KEYS.map((m) => <button key={m} title={MARKS[m]} aria-label={MARKS[m]} disabled={fixed} aria-pressed={e?.mark === m} className={`m-${m}`} onClick={() => put(w, day, m)}>{m}</button>)}
                 </div>

@@ -120,7 +120,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <thead><tr><th scope="col">Worker</th><th scope="col">Rate</th><th scope="col">Paid days</th><th scope="col">OT hours</th><th scope="col">Earned</th><th scope="col">Overtime</th><th scope="col">Gross</th><th scope="col">PF</th><th scope="col">ESI</th><th scope="col">Net pay</th>
             {run ? <><th scope="col">Paid</th><th scope="col">Difference</th><th scope="col">Payslip</th></> : <th scope="col">Blank days</th>}</tr></thead>
           <tbody>{rows.map((r) => (
-            <tr key={r.pay.code}><th scope="row">{r.pay.name}<small>{r.pay.code} · {r.pay.trade}</small></th>
+            <tr key={r.pay.code}><th scope="row">{r.pay.name}<small>{r.pay.code}, {r.pay.trade}</small></th>
               <td data-label="Rate">{amount(r.pay.rate)}<small>per {r.pay.payType === 'daily' ? 'day' : 'month'}</small></td><td data-label="Paid days">{r.pay.payableDays}</td><td data-label="OT hours">{r.pay.otMinutes / 60}</td>
               <td data-label="Earned">{amount(r.pay.earned)}</td><td data-label="Overtime">{amount(r.pay.overtime)}</td><td data-label="Gross"><b>{amount(r.pay.gross)}</b></td><td data-label="PF">{amount(r.pay.pf)}</td><td data-label="ESI">{amount(r.pay.esi)}</td><td className="main" data-label="Net pay"><b>{amount(r.pay.net)}</b>{r.pay.net !== r.original.net && <small>was {amount(r.original.net)}</small>}</td>
               {run ? <><td data-label="Paid">{amount(r.paid)}</td><td data-label="Difference">{difference(r.pay.net, r.paid)}</td><td data-label="Payslip"><a href={`/payslip/${r.itemId}`}>PDF</a></td></>

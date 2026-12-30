@@ -4,10 +4,10 @@ const errs=[];const np=async()=>{const p=await(await b.newContext({viewport:{wid
 const login=async(p,path,e,w)=>{await p.goto(B+path);await p.fill('[name=email]',e);await p.fill('[name=password]',w);await p.click('button.primary');};
 const d=new Date(),mon=k=>new Date(Date.UTC(d.getFullYear(),d.getMonth()+k,1)).toISOString().slice(0,7);
 try{
- const o=await np();await login(o,'/owner/login','owner@haazri.example','demo-owner');await o.waitForSelector('h2:text("PF and ESI rates")');
+ const o=await np();await login(o,'/owner/login','owner@haazri.example','demo-owner');await o.waitForSelector('h1:text("Companies")');await o.click('nav a:text("PF and ESI rates")');await o.waitForSelector('h1:text("PF and ESI rates")');
  const c=await np();await login(c,'/admin/login','admin@neelam.example','demo-admin');await c.waitForURL('**/attendance');
  const pf=async k=>{await c.goto(`${B}/payroll?month=${mon(k)}`);return (await c.locator('main .hint',{hasText:'Rules used'}).innerText()).match(/PF ([\d.]+)%/)[1];};
- const set=async(m,v)=>{await o.reload();const s=o.locator('details',{hasText:'Set rates from a month'});await s.locator('summary').click();await s.locator('[name=month]').fill(m);await s.locator('[name=pf]').fill(v);await s.locator('button').click();await s.locator('text=Rates saved').waitFor();};
+ const set=async(m,v)=>{await o.reload();await o.click('button:text("Add rates")');const s=o.locator('dialog[open]');await s.locator('[name=month]').fill(m);await s.locator('[name=pf]').fill(v);await s.locator('button.primary').click();await s.locator('text=Rates saved').waitFor();};
  await set(mon(-2),'11');await set(mon(0),'10');await set(mon(2),'9');
  ok('approved month keeps 12%',await pf(-2)==='12');ok('draft uses its own month rate',await pf(-1)==='11');ok('this month uses the newest started rate',await pf(0)==='10');
  await o.reload();await o.screenshot({path:out+'/rates-owner.png',fullPage:true});
