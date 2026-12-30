@@ -1,6 +1,9 @@
 import { approve, cancel, correctPay, payEach, payEveryone, recordDeposit } from '@/app/actions';
 import { ActionForm } from '@/components/action-form';
 import Link from 'next/link';
+import { Filterable } from '@/components/filterable';
+import { Icon } from '@/components/icon';
+import { Stat } from '@/components/stat';
 import { MonthNav } from '@/components/month-nav';
 import { pickMonth, requireUser } from '@/lib/auth';
 import { RecordedNow } from '@/components/recorded-now';
@@ -65,7 +68,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const groups = [...Map.groupBy(payments.filter((p) => !p.cancelled), (p) => [p.method, p.reference, p.paid_on].join('|')).values()].filter((g) => g.length > 1);
   const grouped = new Set(groups.flat().map((p) => p.id));
   const single = payments.filter((p) => !grouped.has(p.id));
-  const paymentTable = (list: typeof payments) => <div className="scroll"><table className="ledger cards">
+  const paymentTable = (list: typeof payments) => <div className="scroll"><table className="ledger cards paid">
     <thead><tr><th scope="col">Worker</th><th scope="col">Amount</th><th scope="col">Method</th><th scope="col">Reference</th><th scope="col">Paid on</th><th scope="col">Status</th></tr></thead>
     <tbody>{list.map((p) => <tr key={p.id} className={p.cancelled ? 'cancelled' : undefined}><th scope="row">{p.name}</th><td className="main" data-label="Amount">{amount(p.amount)}</td><td data-label="Method">{p.method}</td><td data-label="Reference">{p.reference}</td><td data-label="Paid on">{dayName(p.paid_on)}</td><td className="full" data-label="Status">{status('payment', p)}</td></tr>)}</tbody>
   </table></div>;
@@ -78,30 +81,46 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const days = daysOf(month);
   const workerPick = <label>Worker<select name="item">{rows.map((r) => <option key={r.itemId} value={r.itemId ?? ''}>{r.pay.name}</option>)}</select></label>;
 
+  const gaps = dues.map((d) => ({ kind: d.kind, left: Math.max(0, d.worker + d.employer - d.deposited) }));
+  const open = owed + gaps.reduce((n, g) => n + g.left, 0);
+  const lists = [owed && `Salaries ${rupees(owed)}`, ...gaps.map((g) => g.left && `${g.kind} ${rupees(g.left)}`)].filter(Boolean).join(', ');
+  const gross = total((r) => r.pay.gross), employer = dues[0].employer + dues[1].employer;
+
   return (
     <>
-      {heading}
-      <p className="state">{run
+      <p className="strip"><Icon name={run ? 'lock' : 'clock'} /><span>{run
         ? <>Approved by {run.approvedBy} on {onDay(run.approvedAt)}. These figures are locked.{corrections.length > 0 && ` ${corrections.length} later correction${corrections.length === 1 ? ' is' : 's are'} included.`}</>
-        : <>Draft. It follows the attendance register until you approve it.</>}</p>
+        : <>Draft. It follows the attendance register until you approve it.</>}</span></p>
+
+      <div className="head">{heading}<span className={`tag ${run ? 'm-P' : 'm-H'}`}>{run ? 'Locked' : 'Draft'}</span>
+        {run && <nav className="tabs segment" aria-label="Payroll sections">{Object.entries(TABS).map(([key, label]) =>
+          <Link key={key} href={`/payroll?month=${month}&tab=${key}`} scroll={false} aria-current={key === tab ? 'page' : undefined}>{label}{key === 'corrections' && corrections.length > 0 && ` (${corrections.length})`}</Link>)}</nav>}</div>
+
+      {!run && missing > 0 && <div className="alert soft"><Icon name="calendar" /><div><b>{missing} attendance entries are blank in {monthName(month)}</b><p>Payroll can be approved once every day is marked.</p></div><Link className="button" href={`/attendance?month=${month}`}>Review attendance</Link></div>}
+      {!run && <dl className="totals">
+        <Stat label="Earned gross" icon="money" value={rupees(gross)}>{rows.length} workers</Stat>
+        <Stat label="Worker deductions" icon="register" value={rupees(dues[0].worker + dues[1].worker)}>PF {amount(dues[0].worker)}, ESI {amount(dues[1].worker)}</Stat>
+        <Stat label="Net pay" icon="check" value={rupees(net)}>Take-home for workers</Stat>
+        <Stat label="Company cost" icon="building" value={rupees(gross + employer)}>Gross plus {amount(employer)} company PF and ESI</Stat>
+      </dl>}
 
       {run && <>
         <dl className="totals">
-          <div><dt>Net pay</dt><dd>{rupees(net)}</dd><dd>{verdict(owed, extra, paid > 0, { none: 'Not paid yet', left: 'left to pay', done: 'Paid in full' })}</dd></div>
-          {dues.map((d) => { const due = d.worker + d.employer; return <div key={d.kind}><dt>{d.kind}</dt><dd>{rupees(due)}</dd><dd>{verdict(Math.max(0, due - d.deposited), Math.max(0, d.deposited - due), d.deposited > 0, fundWords)}</dd></div>; })}
+          <Stat label="Net pay" icon="money" value={rupees(net)}>{verdict(owed, extra, paid > 0, { none: 'Not paid yet', left: 'left to pay', done: 'Paid in full' })}</Stat>
+          {dues.map((d) => { const due = d.worker + d.employer; return <Stat key={d.kind} label={d.kind} icon="building" value={rupees(due)}>{verdict(Math.max(0, due - d.deposited), Math.max(0, d.deposited - due), d.deposited > 0, fundWords)}</Stat>; })}
+          <Stat label="Still open" icon={open ? 'alert' : 'check'} value={rupees(open)}>{open ? <span className="wait">To pay or deposit</span> : <span className="good">Nothing left</span>}</Stat>
         </dl>
-        <nav className="tabs" aria-label="Payroll sections">{Object.entries(TABS).map(([key, label]) =>
-          <Link key={key} href={`/payroll?month=${month}&tab=${key}`} scroll={false} aria-current={key === tab ? 'page' : undefined}>{label}{key === 'corrections' && corrections.length > 0 && ` (${corrections.length})`}</Link>)}</nav>
+        {open > 0 && <div className="alert"><Icon name="alert" /><div><b>{rupees(open)} is not paid or deposited yet for {monthName(month)}</b><p>{lists}.</p></div><span className="tag">{admin ? 'Auditor sees this too' : 'Company sees this too'}</span></div>}
       </>}
 
       {(!run || tab === 'wages') && <>
-      <div className="scroll">
+      <Filterable title="Wage register"><div className="scroll">
         <table className="ledger cards">
-          <caption>Wage register, amounts in rupees</caption>
+          <caption>Amounts in rupees</caption>
           <thead><tr><th scope="col">Worker</th><th scope="col">Rate</th><th scope="col">Paid days</th><th scope="col">OT hours</th><th scope="col">Earned</th><th scope="col">Overtime</th><th scope="col">Gross</th><th scope="col">PF</th><th scope="col">ESI</th><th scope="col">Net pay</th>
             {run ? <><th scope="col">Paid</th><th scope="col">Difference</th><th scope="col">Payslip</th></> : <th scope="col">Blank days</th>}</tr></thead>
           <tbody>{rows.map((r) => (
-            <tr key={r.pay.code}><th scope="row">{r.pay.name}<small>{r.pay.code}, {r.pay.trade}</small></th>
+            <tr key={r.pay.code}><th scope="row">{r.pay.name}<small>{r.pay.code} · {r.pay.trade}</small></th>
               <td data-label="Rate">{amount(r.pay.rate)}<small>per {r.pay.payType === 'daily' ? 'day' : 'month'}</small></td><td data-label="Paid days">{r.pay.payableDays}</td><td data-label="OT hours">{r.pay.otMinutes / 60}</td>
               <td data-label="Earned">{amount(r.pay.earned)}</td><td data-label="Overtime">{amount(r.pay.overtime)}</td><td data-label="Gross"><b>{amount(r.pay.gross)}</b></td><td data-label="PF">{amount(r.pay.pf)}</td><td data-label="ESI">{amount(r.pay.esi)}</td><td className="main" data-label="Net pay"><b>{amount(r.pay.net)}</b>{r.pay.net !== r.original.net && <small>was {amount(r.original.net)}</small>}</td>
               {run ? <><td data-label="Paid">{amount(r.paid)}</td><td data-label="Difference">{difference(r.pay.net, r.paid)}</td><td data-label="Payslip"><a href={`/payslip/${r.itemId}`}>PDF</a></td></>
@@ -110,7 +129,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <tfoot><tr><th scope="row">Total</th><td /><td /><td /><td data-label="Earned">{amount(total((r) => r.pay.earned))}</td><td data-label="Overtime">{amount(total((r) => r.pay.overtime))}</td><td data-label="Gross">{amount(total((r) => r.pay.gross))}</td><td data-label="PF">{amount(dues[0].worker)}</td><td data-label="ESI">{amount(dues[1].worker)}</td><td className="main" data-label="Net pay">{amount(net)}</td>
             {run ? <><td data-label="Paid">{amount(paid)}</td><td data-label="Difference">{net === paid && rows.some((r) => r.pay.net !== r.paid) ? <span className="bad">See rows</span> : difference(net, paid)}</td><td /></> : <td data-label="Blank days">{missing}</td>}</tr></tfoot>
         </table>
-      </div>
+      </div></Filterable>
       <p className="hint">Rules used: PF {s.pfBps / 100}% on earnings up to {rupees(s.pfCeiling)}. ESI {s.esiEmployeeBps / 100}% worker and {s.esiEmployerBps / 100}% employer when pay is up to {rupees(s.esiCeiling)}. Overtime {s.otMultiplier}× on a {s.shiftHours}-hour shift. Demo rules, not yet checked by a CA.</p>
       </>}
 
@@ -127,7 +146,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       </section>}
 
       {run && tab === 'funds' && <>
-        <div className="funds">{dues.map((d) => { const due = d.worker + d.employer, left = Math.max(0, due - d.deposited); return <section key={d.kind}>
+        <div className="funds">{dues.map((d) => { const due = d.worker + d.employer, left = Math.max(0, due - d.deposited); return <section key={d.kind} className="card">
           <h2>{d.kind === 'PF' ? 'Provident fund (PF)' : 'State insurance (ESI)'}</h2>
           <dl className="sum">
             <div><dt>Deducted from workers</dt><dd>{amount(d.worker)}</dd></div>

@@ -1,12 +1,14 @@
 'use client';
 import { useEffect, useState, useTransition } from 'react';
 import { saveAttendance, type Result } from '@/app/actions';
+import { Stat } from './stat';
 import { daysOf, employedOn, MARKS, weekday, type Mark, type Worker } from '@/lib/payroll';
 
 type Person = Pick<Worker, 'id' | 'code' | 'name' | 'trade' | 'joined_on' | 'left_on' | 'marks'>;
 type Entry = { mark: Mark; ot: number; was?: Mark };
 const KEYS = Object.keys(MARKS) as Mark[];
 const LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const SHOW = { all: 'All', blank: 'Unmarked', P: 'Present', other: 'Half day, leave, absent' };
 const key = (id: number, day: string) => `${id}|${day}`;
 const long = (day: string) => new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
 
@@ -16,8 +18,10 @@ export function Muster({ month, today, weeklyOff, editable, locked, workers }: {
   const days = daysOf(month);
   const [edits, setEdits] = useState<Record<string, Entry | null>>({});
   const [brush, setBrush] = useState<Mark | null>('P');
-  const [view, setView] = useState<'month' | 'day'>('month');
+  const [view, setView] = useState<'month' | 'day'>(editable && month === today.slice(0, 7) ? 'day' : 'month');
   const [day, setDay] = useState(() => days.filter((d) => d <= today).at(-1) ?? days[0]);
+  const [show, setShow] = useState<keyof typeof SHOW>('all');
+  const [search, setSearch] = useState('');
   const [result, setResult] = useState<Result>(null);
   const [busy, start] = useTransition();
   useEffect(() => { if (matchMedia('(max-width: 720px)').matches) setView('day'); }, []);
@@ -59,15 +63,23 @@ export function Muster({ month, today, weeklyOff, editable, locked, workers }: {
   });
   const blanks = workers.reduce((n, w) => n + days.filter((d) => d <= today && employedOn(w, d) && !get(w, d)).length, 0);
 
+  const here = workers.filter((w) => employedOn(w, day));
+  const tally = (f: (e: Entry | undefined) => boolean) => here.filter((w) => f(get(w, day))).length;
+  const other = (e?: Entry) => !!e && 'HLA'.includes(e.mark);
+  const fits = { all: () => true, blank: (e?: Entry) => !e, P: (e?: Entry) => e?.mark === 'P', other };
+  const extra = here.map((w) => get(w, day)?.ot ?? 0).filter(Boolean);
+  const listed = here.filter((w) => fits[show](get(w, day)) && `${w.name} ${w.code}`.toLowerCase().includes(search.trim().toLowerCase()));
+  const shift = (w: Person, by: number) => { const e = get(w, day); if (e) set(w, day, { ...e, ot: Math.min(720, Math.max(0, e.ot + by)) }); };
+
   if (!workers.length) return <p>No workers in this month yet. Add them on the Workers page.</p>;
   return (
     <>
       <div className="bar">
-        <div className="switch" role="group" aria-label="View">
-          <button aria-pressed={view === 'month'} onClick={() => setView('month')}>Whole month</button>
+        <div className="segment" role="group" aria-label="View">
           <button aria-pressed={view === 'day'} onClick={() => setView('day')}>One day</button>
+          <button aria-pressed={view === 'month'} onClick={() => setView('month')}>Whole month</button>
         </div>
-        <p>{locked ? 'This month is approved, so attendance is locked.' : blanks ? `${blanks} entries still blank` : 'No blanks up to today'}</p>
+        <p>{locked ? 'Approved and locked' : blanks ? `${blanks} entries still blank` : 'No blanks up to today'}</p>
       </div>
 
       {view === 'month' ? (
@@ -86,7 +98,7 @@ export function Muster({ month, today, weeklyOff, editable, locked, workers }: {
                   <button disabled={!editable || d > today} onClick={() => fill(d)} aria-label={`Fill blanks on ${long(d)}`}><small>{LETTERS[weekday(d)]}</small>{Number(d.slice(8))}</button></th>)}
               </tr></thead>
               <tbody>{workers.map((w) => (
-                <tr key={w.id}><th scope="row">{w.name}<small>{w.code}, {w.trade}</small></th>
+                <tr key={w.id}><th scope="row">{w.name}<small>{w.code} · {w.trade}</small></th>
                   {days.map((d) => {
                     const e = get(w, d);
                     return <td key={d} className={weekday(d) === weeklyOff ? 'off' : undefined}>
@@ -100,24 +112,42 @@ export function Muster({ month, today, weeklyOff, editable, locked, workers }: {
           <p className="hint">Small numbers are overtime hours. {editable && 'Enter overtime in the One day view.'}{workers.some((w) => Object.values(w.marks).some((e) => e.was)) && 'Dashed boxes were corrected after approval.'}</p>
         </>
       ) : (
-        <div className="day">
+        <>
           <div className="day-head">
-            <button aria-label="Previous day" disabled={day === days[0]} onClick={() => setDay(days[days.indexOf(day) - 1])}>‹</button>
             <h2>{long(day)}</h2>
+            <button aria-label="Previous day" disabled={day === days[0]} onClick={() => setDay(days[days.indexOf(day) - 1])}>‹</button>
             <button aria-label="Next day" disabled={day === days.at(-1) || day >= today} onClick={() => setDay(days[days.indexOf(day) + 1])}>›</button>
-            {editable && <button onClick={() => fill(day)}>{weekday(day) === weeklyOff ? 'Fill blanks as weekly off' : 'Fill blanks as present'}</button>}
+            {editable && <button className="fill" onClick={() => fill(day)}>{weekday(day) === weeklyOff ? 'Mark the rest weekly off' : 'Mark the rest present'}</button>}
+          </div>
+          <dl className="totals day-totals">
+            <Stat label="Marked" icon="calendar" value={<>{tally((e) => !!e)} / {here.length}</>}>{tally((e) => !e) ? <span className="wait">{tally((e) => !e)} still blank</span> : <span className="good">All marked</span>}</Stat>
+            <Stat label="Present" icon="check" value={tally((e) => e?.mark === 'P')}>Full shift</Stat>
+            <Stat label="Half day, leave, absent" icon="clock" value={tally(other)}>{tally((e) => e?.mark === 'H')} half day, {tally((e) => e?.mark === 'L')} leave, {tally((e) => e?.mark === 'A')} absent</Stat>
+            <Stat label="Overtime" icon="clock" value={`${extra.reduce((n, x) => n + x, 0) / 60} h`}>{extra.length} worker{extra.length === 1 ? '' : 's'}</Stat>
+          </dl>
+          <div className="filters">
+            <div role="group" aria-label="Show">{(Object.keys(SHOW) as (keyof typeof SHOW)[]).map((k) => <button key={k} aria-pressed={show === k} onClick={() => setShow(k)}>{SHOW[k]} ({tally(fits[k])})</button>)}</div>
+            <input type="search" className="search" placeholder="Filter by worker or code" aria-label="Filter by worker or code" value={search} onChange={(x) => setSearch(x.target.value)} />
           </div>
           <p className="key">{KEYS.map((m) => <span key={m}><b className={`m-${m}`}>{m}</b> {MARKS[m]}</span>)}</p>
-          <ul>{workers.filter((w) => employedOn(w, day)).map((w) => {
-            const e = get(w, day);
-            return <li key={w.id}><div>{w.name}<small>{w.code}, {w.trade}</small></div>
-              <div className="picks" role="group" aria-label={`Attendance for ${w.name}`}>
-                {KEYS.map((m) => <button key={m} title={MARKS[m]} aria-label={MARKS[m]} disabled={!open(w, day)} aria-pressed={e?.mark === m} className={`m-${m}`} onClick={() => put(w, day, m)}>{m}</button>)}
-              </div>
-              <label>Overtime hours<input type="number" min={0} max={12} step={0.5} disabled={!open(w, day) || !e || e.mark === 'A' || e.mark === 'L'} value={(e?.ot ?? 0) / 60}
-                onChange={(x) => e && set(w, day, { ...e, ot: Math.round(Math.min(12, Math.max(0, Number(x.target.value) || 0)) * 60) })} /></label></li>;
-          })}</ul>
-        </div>
+          <div className="day">
+            <div className="day-cols" aria-hidden="true"><span>Worker</span><span>Attendance</span><span>Overtime hours</span><span>Summary</span></div>
+            <ul>{listed.map((w) => {
+              const e = get(w, day), fixed = !open(w, day), noOt = fixed || !e || e.mark === 'A' || e.mark === 'L';
+              return <li key={w.id}><div>{w.name}<small>{w.code} · {w.trade}</small></div>
+                <div className="picks" role="group" aria-label={`Attendance for ${w.name}`}>
+                  {KEYS.map((m) => <button key={m} title={MARKS[m]} aria-label={MARKS[m]} disabled={fixed} aria-pressed={e?.mark === m} className={`m-${m}`} onClick={() => put(w, day, m)}>{m}</button>)}
+                </div>
+                <div className="step"><span>Overtime hours</span>
+                  <button aria-label={`Less overtime for ${w.name}`} disabled={noOt || !e?.ot} onClick={() => shift(w, -30)}>−</button>
+                  <input type="number" aria-label={`Overtime hours for ${w.name}`} min={0} max={12} step={0.5} disabled={noOt} value={(e?.ot ?? 0) / 60}
+                    onChange={(x) => e && set(w, day, { ...e, ot: Math.round(Math.min(12, Math.max(0, Number(x.target.value) || 0)) * 60) })} />
+                  <button aria-label={`More overtime for ${w.name}`} disabled={noOt || (e?.ot ?? 0) >= 720} onClick={() => shift(w, 30)}>+</button></div>
+                <span className={`tag ${e ? `m-${e.mark}` : ''}`}>{e ? MARKS[e.mark] : 'Not marked'}{!!e?.ot && ` +${e.ot / 60} h`}</span></li>;
+            })}</ul>
+            {!listed.length && <p>No workers match this filter.</p>}
+          </div>
+        </>
       )}
       {editable && (count > 0 || result) && (
         <div className="savebar">

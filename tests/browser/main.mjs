@@ -7,12 +7,13 @@ async function login(path,email,pw,opts={}){const c=await b.newContext({viewport
  await p.goto(B+path);await p.fill('[name=email]',email);await p.fill('[name=password]',pw);await p.click('button.primary');return p;}
 async function admin(){
  const p=await login('/admin/login','admin@suryodaya.example','demo-admin');await p.waitForURL('**/attendance');
- await p.waitForSelector('.muster');await p.screenshot({path:out+'/attendance.png'});
+ await p.waitForSelector('.day');ok('this month opens on today',await p.locator('.day li').count()===10);await p.fill('.filters .search','w03');ok('filter finds a worker',await p.locator('.day li').count()===1);await p.fill('.filters .search','');
+ await p.click('text=Whole month');await p.waitForSelector('.muster');await p.screenshot({path:out+'/attendance.png'});
  // fill today, set overtime, save, reload
  const day=p.locator('.muster thead button:not(:disabled)').last();await day.click();
  await p.click('text=Save attendance');await p.waitForSelector('text=Attendance saved.');
  await p.click('text=One day');await p.locator('.day input').first().fill('2');await p.click('text=Save attendance');await p.waitForSelector('.savebar .good');
- await p.screenshot({path:out+'/day.png'});await p.reload();
+ await p.screenshot({path:out+'/day.png'});await p.reload();await p.click('text=Whole month');
  ok('attendance and overtime survive reload',(await p.locator('.muster tbody tr').first().locator('button:not(:disabled)').last().innerText()).replace(/\s/g,'')==='P2');
  await p.goto(`${B}/payroll?month=${mon(-1)}`);await p.screenshot({path:out+'/draft.png',fullPage:true});
  const foot=()=>p.locator('tfoot td').allInnerTexts(); const before=await foot();

@@ -1,0 +1,665 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statutory Deposit &amp; Payment Reconciliation — Suryodaya Castings | Haazri</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5b6ae76f36fcf99b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E3FC',
+        'light-on-secondary-container': '#57657A',
+        'light-tertiary': '#633300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#854600',
+        'light-on-tertiary-container': '#FFBF8C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E2D8D2',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF2EB',
+        'light-surface-container': '#F6ECE6',
+        'light-surface-container-high': '#F0E6E0',
+        'light-surface-container-highest': '#EAE1DA',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#342F2B',
+        'light-inverse-on-surface': '#F9EFE8',
+        'light-inverse-primary': '#FFB59F',
+        'light-present': '#006D30',
+        'light-on-present': '#FFFFFF',
+        'light-present-container': '#C5FFCA',
+        'light-on-present-container': '#00210A',
+        'light-halfday': '#9B4500',
+        'light-on-halfday': '#FFFFFF',
+        'light-halfday-container': '#FFDBCA',
+        'light-on-halfday-container': '#331200',
+        'light-absent': '#B91C1C',
+        'light-on-absent': '#FFFFFF',
+        'light-absent-container': '#FFDAD6',
+        'light-on-absent-container': '#410002',
+        'light-leave': '#7331DF',
+        'light-on-leave': '#FFFFFF',
+        'light-leave-container': '#EBDDFF',
+        'light-on-leave-container': '#250059',
+        'light-holiday': '#006A63',
+        'light-on-holiday': '#FFFFFF',
+        'light-holiday-container': '#B2FFF5',
+        'light-on-holiday-container': '#00201D',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#B9C7DF',
+        'dark-on-secondary': '#233144',
+        'dark-secondary-container': '#3C4A5E',
+        'dark-on-secondary-container': '#ABB9D1',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#854600',
+        'dark-on-tertiary-container': '#FFBF8C',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130F',
+        'dark-on-background': '#EAE1DA',
+        'dark-surface': '#17130F',
+        'dark-surface-dim': '#17130F',
+        'dark-surface-bright': '#3E3834',
+        'dark-surface-container-lowest': '#110D0A',
+        'dark-surface-container-low': '#1F1B17',
+        'dark-surface-container': '#231F1B',
+        'dark-surface-container-high': '#2E2925',
+        'dark-surface-container-highest': '#393430',
+        'dark-on-surface': '#EAE1DA',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#EAE1DA',
+        'dark-inverse-on-surface': '#342F2B',
+        'dark-inverse-primary': '#A53C19',
+        'dark-present': '#79DB8D',
+        'dark-on-present': '#003916',
+        'dark-present-container': '#005323',
+        'dark-on-present-container': '#95F8A7',
+        'dark-halfday': '#FFB68E',
+        'dark-on-halfday': '#532200',
+        'dark-halfday-container': '#763300',
+        'dark-on-halfday-container': '#FFDBCA',
+        'dark-absent': '#FFB4AB',
+        'dark-on-absent': '#690005',
+        'dark-absent-container': '#93000B',
+        'dark-on-absent-container': '#FFDAD6',
+        'dark-leave': '#D3BBFF',
+        'dark-on-leave': '#3F008D',
+        'dark-leave-container': '#5B00C5',
+        'dark-on-leave-container': '#EBDDFF',
+        'dark-holiday': '#51DBCE',
+        'dark-on-holiday': '#003733',
+        'dark-holiday-container': '#00504A',
+        'dark-on-holiday-container': '#B2FFF5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Company Header (Shell parity with Daily Attendance Desktop) -->
+    <header class="sticky top-0 z-30 bg-light-primary-container text-light-on-primary border-b border-light-primary">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center border border-light-on-primary-container/30">
+              <span class="material-symbols-outlined text-title-md text-light-on-primary" aria-hidden="true">fact_check</span>
+            </div>
+            <div>
+              <div class="font-headline text-title-md text-light-on-primary leading-tight" data-design-text-token="title-md">Suryodaya Castings</div>
+              <div class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Demo Industrial Estate, Shed 14</div>
+            </div>
+          </div>
+
+          <nav aria-label="Primary" class="flex items-center gap-gutter-xs self-end">
+            <a href="#attendance" class="px-gutter-md py-gutter-sm rounded-t-md text-light-on-primary-container hover:text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+              Attendance
+            </a>
+            <a href="#payroll" class="px-gutter-md py-gutter-sm rounded-t-md bg-light-surface text-light-primary font-body text-label-lg" data-design-text-token="label-lg">
+              Payroll
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-on-primary-container/30 text-light-on-primary font-body text-body-sm" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+            <span>Company Admin</span>
+          </span>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded border border-light-on-primary-container/40 text-light-on-primary hover:bg-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Sign out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status Notice Bar -->
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">lock</span>
+          <p class="font-body text-body-sm" data-design-text-token="body-sm">
+            November 2026 payroll is approved &amp; locked. All payment and deposit differences remain visible to the Auditor.
+          </p>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Approved: 02 Dec 2026 · 10 workers</span>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header & Sub-navigation -->
+      <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">November 2026</h1>
+          <div class="flex items-center gap-gutter-xs">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            </button>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next month" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <div class="inline-flex p-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant" role="tablist" aria-label="Payroll sections">
+            <button type="button" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Payroll run</span>
+            </button>
+            <button type="button" role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Payments &amp; Deposits</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Registers</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Export reconciliation</span>
+          </button>
+          <button id="open-deposit-modal-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Record deposit</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- KPI Summary Strip -->
+      <section class="grid grid-cols-4 gap-gutter-md items-stretch" aria-label="Reconciliation summary">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Net salaries paid</h2>
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">payments</span>
+          </header>
+          <div class="flex flex-col gap-0.5">
+            <p id="kpi-salaries-paid" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹1,54,480</p>
+            <span id="kpi-salaries-note" class="font-body text-body-sm text-light-absent tabular-nums" data-design-text-token="body-sm">of ₹1,62,480 · ₹8,000 short</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">EPF deposit (12% + 12%)</h2>
+            <span class="material-symbols-outlined text-title-md text-light-present" aria-hidden="true">verified</span>
+          </header>
+          <div class="flex flex-col gap-0.5">
+            <p class="font-headline text-headline-lg text-light-present tabular-nums" data-design-text-token="headline-lg">₹36,000</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Matched · TRRN-2611-8942</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ESIC deposit (0.75% + 3.25%)</h2>
+            <span class="material-symbols-outlined text-title-md text-light-halfday" aria-hidden="true">pending_actions</span>
+          </header>
+          <div class="flex flex-col gap-0.5">
+            <p id="kpi-esic-paid" class="font-headline text-headline-lg text-light-halfday tabular-nums" data-design-text-token="headline-lg">₹0</p>
+            <span id="kpi-esic-note" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">of ₹7,056 · Due 15 Dec</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total reconciliation gap</h2>
+            <span class="material-symbols-outlined text-title-md text-light-absent" aria-hidden="true">difference</span>
+          </header>
+          <div class="flex flex-col gap-0.5">
+            <p id="kpi-total-gap" class="font-headline text-headline-lg text-light-absent tabular-nums" data-design-text-token="headline-lg">₹15,056</p>
+            <span id="kpi-gap-note" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Visible to Admin &amp; Auditor</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Mismatch Alert Banner (Always visible when variance > 0) -->
+      <section id="mismatch-banner" class="bg-light-absent-container text-light-on-absent-container border border-light-absent rounded-md px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md" role="status">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">warning</span>
+          <div>
+            <p class="font-body text-label-lg" data-design-text-token="label-lg" id="mismatch-banner-title">
+              Reconciliation mismatch: ₹15,056 unpaid or unverified across November 2026
+            </p>
+            <p class="font-body text-body-sm" data-design-text-token="body-sm" id="mismatch-banner-detail">
+              ₹8,000 salary shortfall (1 worker) and ₹7,056 ESIC statutory deposit pending proof upload.
+            </p>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-absent-container border border-light-absent font-mono text-mono-sm" data-design-text-token="mono-sm">
+          AUDITOR VISIBLE
+        </span>
+      </section>
+
+      <!-- Section 1: Statutory Deposits (PF & ESI) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Statutory deposits (EPF &amp; ESIC)</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Compare payroll-calculated statutory liabilities against deposited challans and proof PDFs.</p>
+          </div>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Statutory head</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Payable</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Deposited</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Difference</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Challan / TRRN Ref</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Proof &amp; Status</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="statutory-table-body" class="divide-y divide-light-outline-variant">
+              <!-- Populated by inline script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Worker Salary Payments & Proof -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Worker salary payments</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Net payable from locked payroll vs. recorded bank/cash disbursements.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter payments">
+              <button type="button" data-pfilter="all" class="pfilter-chip px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-body-sm">All (10)</button>
+              <button type="button" data-pfilter="mismatch" id="pfilter-mismatch-btn" class="pfilter-chip px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-body-sm">Mismatch (1)</button>
+              <button type="button" data-pfilter="matched" class="pfilter-chip px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-body-sm">Matched (9)</button>
+            </div>
+            <div class="relative">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="payment-search" type="search" placeholder="Search worker or UTR..." class="pl-9 pr-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+            </div>
+          </div>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Worker</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Net payable</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Paid</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Difference</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Reference &amp; Date</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Proof</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="salary-table-body" class="divide-y divide-light-outline-variant">
+              <!-- Populated by inline script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Record Deposit / Payment Modal -->
+    <div id="record-modal" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Record statutory deposit</h3>
+            <p id="modal-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ESIC (Employee 0.75% + Employer 3.25%) · Payable ₹7,056</p>
+          </div>
+          <button id="close-modal-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Amount deposited (₹)</span>
+            <input id="modal-amount" type="number" value="7056" class="rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Challan / UTR reference</span>
+            <input id="modal-ref" type="text" value="ESIC-2612-4410" class="rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Proof filename</span>
+            <input id="modal-proof" type="text" value="esic_challan_nov2026.pdf" class="rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+          </label>
+        </div>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <button id="cancel-modal-btn" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">Cancel</button>
+          <button id="confirm-modal-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-lg">Save entry</button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const formatINR = (n) => '₹' + Math.abs(n).toLocaleString('en-IN');
+
+      const statutory = [
+        { id: 'epf', name: 'EPF (Employee 12% + Employer 12%)', sub: '10 eligible workers · Wage ceiling ₹15,000', payable: 36000, paid: 36000, ref: 'TRRN-2611-8942 · 11 Dec 2026', proof: 'epf_ecr_nov2026.pdf' },
+        { id: 'esic', name: 'ESIC (Employee 0.75% + Employer 3.25%)', sub: '8 eligible workers · Gross ≤ ₹21,000', payable: 7056, paid: 0, ref: 'Not yet deposited', proof: null },
+      ];
+
+      const salaries = [
+        { id: 'W01', name: 'Ramesh Kale', role: 'Furnace operator', payable: 18420, paid: 18420, ref: 'HDFC2612019481 · 03 Dec', proof: 'utr_w01.pdf' },
+        { id: 'W02', name: 'Sunita Pawar', role: 'Quality checker', payable: 16065, paid: 16065, ref: 'HDFC2612019482 · 03 Dec', proof: 'utr_w02.pdf' },
+        { id: 'W03', name: 'Imran Shaikh', role: 'Fitter', payable: 17150, paid: 17150, ref: 'HDFC2612019483 · 03 Dec', proof: 'utr_w03.pdf' },
+        { id: 'W04', name: 'Vikas Jadhav', role: 'Helper', payable: 12400, paid: 4400, ref: 'CASH-ADV-114 · 18 Nov', proof: 'voucher_114.jpg' },
+        { id: 'W05', name: 'Lata Gaikwad', role: 'Packing', payable: 14850, paid: 14850, ref: 'HDFC2612019485 · 03 Dec', proof: 'utr_w05.pdf' },
+        { id: 'W06', name: 'Mohan Yelve', role: 'Loader', payable: 13920, paid: 13920, ref: 'HDFC2612019486 · 03 Dec', proof: 'utr_w06.pdf' },
+        { id: 'W07', name: 'Farida Khan', role: 'Packing', payable: 15120, paid: 15120, ref: 'HDFC2612019487 · 03 Dec', proof: 'utr_w07.pdf' },
+        { id: 'W08', name: 'Dinesh More', role: 'Moulder', payable: 19380, paid: 19380, ref: 'HDFC2612019488 · 03 Dec', proof: 'utr_w08.pdf' },
+        { id: 'W09', name: 'Asha Bhosale', role: 'Grinder', payable: 16065, paid: 16065, ref: 'HDFC2612019489 · 03 Dec', proof: 'utr_w09.pdf' },
+        { id: 'W10', name: 'Santosh Patil', role: 'Welder', payable: 19110, paid: 19110, ref: 'HDFC2612019490 · 03 Dec', proof: 'utr_w10.pdf' },
+      ];
+
+      let pFilter = 'all';
+      let pQuery = '';
+      let modalTarget = null; // { type: 'statutory'|'salary', id: string }
+
+      function updateSummary() {
+        const salPayable = salaries.reduce((s, r) => s + r.payable, 0);
+        const salPaid = salaries.reduce((s, r) => s + r.paid, 0);
+        const salGap = salPayable - salPaid;
+        const mismatchWorkers = salaries.filter(r => r.payable !== r.paid).length;
+
+        const esic = statutory.find(s => s.id === 'esic');
+        const esicGap = esic.payable - esic.paid;
+        const totalGap = salGap + esicGap + (statutory[0].payable - statutory[0].paid);
+
+        document.getElementById('kpi-salaries-paid').textContent = formatINR(salPaid);
+        document.getElementById('kpi-salaries-note').textContent = salGap > 0
+          ? `of ${formatINR(salPayable)} · ${formatINR(salGap)} short`
+          : `of ${formatINR(salPayable)} · All paid`;
+        document.getElementById('kpi-esic-paid').textContent = formatINR(esic.paid);
+        document.getElementById('kpi-esic-note').textContent = esicGap > 0
+          ? `of ${formatINR(esic.payable)} · Due 15 Dec`
+          : `Matched · ${esic.ref.split(' · ')[0]}`;
+        document.getElementById('kpi-total-gap').textContent = formatINR(totalGap);
+        document.getElementById('pfilter-mismatch-btn').textContent = `Mismatch (${mismatchWorkers})`;
+
+        const banner = document.getElementById('mismatch-banner');
+        if (totalGap === 0) {
+          banner.className = 'bg-light-present-container text-light-on-present-container border border-light-present rounded-md px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md';
+          document.getElementById('mismatch-banner-title').textContent = 'All November 2026 payments & statutory deposits reconciled (₹0 variance)';
+          document.getElementById('mismatch-banner-detail').textContent = 'Payable amounts match recorded bank disbursements and uploaded challan proofs.';
+        } else {
+          banner.className = 'bg-light-absent-container text-light-on-absent-container border border-light-absent rounded-md px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md';
+          document.getElementById('mismatch-banner-title').textContent = `Reconciliation mismatch: ${formatINR(totalGap)} unpaid or unverified across November 2026`;
+          document.getElementById('mismatch-banner-detail').textContent = `${formatINR(salGap)} salary shortfall (${mismatchWorkers} worker) and ${formatINR(esicGap)} ESIC statutory deposit pending proof upload.`;
+        }
+      }
+
+      function renderStatutory() {
+        const tbody = document.getElementById('statutory-table-body');
+        tbody.innerHTML = statutory.map(item => {
+          const diff = item.payable - item.paid;
+          const isMatched = diff === 0;
+          const diffBadge = isMatched
+            ? `<span class="inline-flex items-center px-gutter-sm py-0.5 rounded bg-light-present-container text-light-on-present-container border border-light-present font-mono text-mono-sm tabular-nums">₹0 · Matched</span>`
+            : `<span class="inline-flex items-center px-gutter-sm py-0.5 rounded bg-light-absent-container text-light-on-absent-container border border-light-absent font-mono text-mono-sm tabular-nums">-${formatINR(diff)}</span>`;
+
+          const proofCell = item.proof
+            ? `<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-mono-sm"><span class="material-symbols-outlined text-body-md text-light-present" aria-hidden="true">description</span>${item.proof}</span>`
+            : `<span class="inline-flex items-center px-gutter-sm py-0.5 rounded bg-light-halfday-container text-light-on-halfday-container border border-light-halfday font-body text-body-sm">Proof required</span>`;
+
+          const actionBtn = isMatched
+            ? `<button type="button" class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm">View challan</button>`
+            : `<button type="button" data-record-type="statutory" data-record-id="${item.id}" class="open-record-btn px-gutter-sm py-1 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-body-sm">Record deposit</button>`;
+
+          return `
+            <tr class="hover:bg-light-surface-container-low/60">
+              <td class="px-gutter-md py-gutter-sm">
+                <div class="font-body text-label-lg text-light-on-surface">${item.name}</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">${item.sub}</div>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(item.payable)}</td>
+              <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(item.paid)}</td>
+              <td class="px-gutter-md py-gutter-sm text-right">${diffBadge}</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${item.ref}</td>
+              <td class="px-gutter-md py-gutter-sm">${proofCell}</td>
+              <td class="px-gutter-md py-gutter-sm text-right">${actionBtn}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSalaries() {
+        const tbody = document.getElementById('salary-table-body');
+        const filtered = salaries.filter(r => {
+          const matchesQ = !pQuery || r.name.toLowerCase().includes(pQuery) || r.id.toLowerCase().includes(pQuery) || r.ref.toLowerCase().includes(pQuery);
+          if (!matchesQ) return false;
+          if (pFilter === 'mismatch') return r.payable !== r.paid;
+          if (pFilter === 'matched') return r.payable === r.paid;
+          return true;
+        });
+
+        tbody.innerHTML = filtered.map(r => {
+          const diff = r.payable - r.paid;
+          const isMatched = diff === 0;
+          const diffBadge = isMatched
+            ? `<span class="inline-flex items-center px-gutter-sm py-0.5 rounded bg-light-present-container text-light-on-present-container border border-light-present font-mono text-mono-sm tabular-nums">₹0</span>`
+            : `<span class="inline-flex items-center px-gutter-sm py-0.5 rounded bg-light-absent-container text-light-on-absent-container border border-light-absent font-mono text-mono-sm tabular-nums">-${formatINR(diff)}</span>`;
+
+          const actionBtn = isMatched
+            ? `<button type="button" class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm">View receipt</button>`
+            : `<button type="button" data-record-type="salary" data-record-id="${r.id}" class="open-record-btn px-gutter-sm py-1 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-body-sm">Pay balance</button>`;
+
+          return `
+            <tr class="${isMatched ? 'hover:bg-light-surface-container-low/60' : 'bg-light-absent-container/20 hover:bg-light-absent-container/30'}">
+              <td class="px-gutter-md py-gutter-sm">
+                <div class="font-body text-label-lg text-light-on-surface">${r.name}</div>
+                <div class="font-mono text-mono-sm text-light-on-surface-variant">${r.id} · ${r.role}</div>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(r.payable)}</td>
+              <td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-md text-light-on-surface tabular-nums">${formatINR(r.paid)}</td>
+              <td class="px-gutter-md py-gutter-sm text-right">${diffBadge}</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${r.ref}</td>
+              <td class="px-gutter-md py-gutter-sm">
+                <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-mono-sm">${r.proof}</span>
+              </td>
+              <td class="px-gutter-md py-gutter-sm text-right">${actionBtn}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function openModal(type, id) {
+        modalTarget = { type, id };
+        if (type === 'statutory') {
+          const item = statutory.find(s => s.id === id);
+          document.getElementById('modal-title').textContent = 'Record statutory deposit';
+          document.getElementById('modal-subtitle').textContent = `${item.name} · Remaining ${formatINR(item.payable - item.paid)}`;
+          document.getElementById('modal-amount').value = item.payable - item.paid;
+          document.getElementById('modal-ref').value = 'ESIC-2612-4410';
+          document.getElementById('modal-proof').value = 'esic_challan_nov2026.pdf';
+        } else {
+          const w = salaries.find(s => s.id === id);
+          document.getElementById('modal-title').textContent = `Pay balance — ${w.name}`;
+          document.getElementById('modal-subtitle').textContent = `${w.id} · Remaining ${formatINR(w.payable - w.paid)}`;
+          document.getElementById('modal-amount').value = w.payable - w.paid;
+          document.getElementById('modal-ref').value = 'HDFC2612308812';
+          document.getElementById('modal-proof').value = `utr_${w.id.toLowerCase()}_bal.pdf`;
+        }
+        document.getElementById('record-modal').hidden = false;
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.open-record-btn');
+        if (btn) {
+          openModal(btn.dataset.recordType, btn.dataset.recordId);
+        }
+      });
+
+      document.getElementById('open-deposit-modal-btn').addEventListener('click', () => openModal('statutory', 'esic'));
+      document.getElementById('close-modal-btn').addEventListener('click', () => { document.getElementById('record-modal').hidden = true; });
+      document.getElementById('cancel-modal-btn').addEventListener('click', () => { document.getElementById('record-modal').hidden = true; });
+
+      document.getElementById('confirm-modal-btn').addEventListener('click', () => {
+        const amt = Number(document.getElementById('modal-amount').value) || 0;
+        const ref = document.getElementById('modal-ref').value.trim();
+        const proof = document.getElementById('modal-proof').value.trim();
+        if (modalTarget && modalTarget.type === 'statutory') {
+          const item = statutory.find(s => s.id === modalTarget.id);
+          item.paid = Math.min(item.payable, item.paid + amt);
+          item.ref = `${ref} · 30 Dec 2026`;
+          item.proof = proof || 'challan.pdf';
+        } else if (modalTarget && modalTarget.type === 'salary') {
+          const w = salaries.find(s => s.id === modalTarget.id);
+          w.paid = Math.min(w.payable, w.paid + amt);
+          w.ref = `${ref} · 30 Dec`;
+          w.proof = proof || 'receipt.pdf';
+        }
+        document.getElementById('record-modal').hidden = true;
+        renderStatutory();
+        renderSalaries();
+        updateSummary();
+      });
+
+      document.querySelectorAll('.pfilter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pFilter = btn.dataset.pfilter;
+          document.querySelectorAll('.pfilter-chip').forEach(b => {
+            const active = b.dataset.pfilter === pFilter;
+            b.className = active
+              ? 'pfilter-chip px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-body text-body-sm'
+              : 'pfilter-chip px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-body-sm';
+          });
+          renderSalaries();
+        });
+      });
+
+      document.getElementById('payment-search').addEventListener('input', (e) => {
+        pQuery = e.target.value.trim().toLowerCase();
+        renderSalaries();
+      });
+
+      renderStatutory();
+      renderSalaries();
+      updateSummary();
+    })();
+  </script>
+
+
+</body></html>

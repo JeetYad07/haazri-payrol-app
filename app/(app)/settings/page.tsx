@@ -19,7 +19,7 @@ export default async function Page() {
     <>
       <h1>Settings</h1>
       <div className="pair">
-        <section><h2>Company and pay rules</h2><ActionForm action={saveSettings} button="Save settings">
+        <section className="card"><h2>Company and pay rules</h2><ActionForm action={saveSettings} button="Save settings">
           <label>Company name<input name="name" defaultValue={user.company_name} required maxLength={120} /></label>
           <label>Address<input name="place" defaultValue={user.place} required maxLength={120} /></label>
           <label>Register colour<select name="color" defaultValue={user.color}>{COLORS.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
@@ -28,7 +28,7 @@ export default async function Page() {
           {num('otMultiplier', 'Overtime rate (times normal pay)', s.otMultiplier, '0.1')}
         </ActionForm>
         </section>
-        <section><h2>Auditor access</h2>
+        <section className="card"><h2>Auditor access</h2>
           <p>The auditor sees the full wage register for these months, including deductions and what was paid. They cannot change anything, and phone numbers stay hidden.</p>
           {auditors.map((a) => <ActionForm key={a.id} action={saveAuditor} button="Save access">
             <p><b>{a.name}</b><br />{a.email}</p><input type="hidden" name="id" value={a.id} />

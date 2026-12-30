@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
 import { addCompany, ownerSignOut, removeRates, resetPassword, saveRates, setActive } from '@/app/owner/actions';
 import { ActionForm } from '@/components/action-form';
+import { Icon } from '@/components/icon';
+import { Stat } from '@/components/stat';
 import { RateTable } from '@/components/rate-table';
 import { COLORS } from '@/lib/colors';
 import { monthName, thisMonth } from '@/lib/format';
@@ -18,12 +20,18 @@ export default async function Page() {
   const now = currentAndNext(rates)[0];
   const num = (name: string, label: string, value: number) => <label>{label}<input name={name} type="number" step="0.01" min="0" defaultValue={value} required /></label>;
   return (
-    <div style={{ '--cloth': '#17233f' } as CSSProperties}>
-      <header className="top"><div><strong>Haazri owner panel</strong><span>Client companies</span></div>
-        <form action={ownerSignOut}><a href="/owner/password" title="Change password">{owner.name}</a><button>Sign out</button></form></header>
+    <div style={{ '--cloth': '#9a3412' } as CSSProperties}>
+      <header className="top"><span className="logo"><Icon name="building" /></span><div><strong>Haazri owner panel</strong><span>Client companies</span></div>
+        <nav aria-label="Main"><a href="#companies">Companies</a><a href="#rates">PF and ESI rates</a></nav>
+        <form action={ownerSignOut}><a href="/owner/password" title="Profile and security"><Icon name="user" /><span>{owner.name}</span></a><button>Sign out</button></form></header>
       <main className="page">
-        <h1>Companies</h1>
-        <p>You can manage accounts here. Workers, attendance and pay belong to each company and are not available in this panel.</p>
+        <p className="strip"><Icon name="lock" /><span>You can manage accounts here. Workers, attendance and pay belong to each company and are not available in this panel.</span></p>
+        <h1 id="companies">Companies</h1>
+        <dl className="totals">
+          <Stat label="Active companies" icon="check" value={companies.filter((c) => c.active).length} />
+          <Stat label="Workers in all" icon="people" value={companies.reduce((n, c) => n + c.workers, 0)} />
+          <Stat label="Paused companies" icon="pause" value={companies.filter((c) => !c.active).length} />
+        </dl>
         <ul className="companies">{companies.map((c) => (
           <li key={c.id} style={{ borderLeftColor: c.color }}>
             <h2>{c.name}</h2>
@@ -35,7 +43,7 @@ export default async function Page() {
               <ActionForm action={setActive.bind(null, c.id, !c.active)} button={c.active ? 'Pause company' : 'Resume company'} />
             </details>
           </li>))}</ul>
-        <section><h2>Add a company</h2>
+        <section className="card"><h2>Add a company</h2>
           <ActionForm action={addCompany} button="Add company">
             <label>Company name<input name="company" required maxLength={120} /></label>
             <label>Address<input name="place" required maxLength={120} /></label>
@@ -43,7 +51,7 @@ export default async function Page() {
             <label>Admin&apos;s name<input name="name" required maxLength={120} /></label>
             <label>Admin&apos;s email<input name="email" type="email" required maxLength={120} /></label>
           </ActionForm></section>
-        <section><h2>PF and ESI rates</h2>
+        <section id="rates"><h2>PF and ESI rates</h2>
           <p>Used by every company. Each month is calculated with the rates in force on its first day, and approved months never change.</p>
           <RateTable rates={rates} />
           {rates.filter((r) => r.from.slice(0, 7) > thisMonth()).map((r) => <ActionForm key={r.from} action={removeRates.bind(null, r.from)} button={`Remove rates from ${monthName(r.from)}`} />)}

@@ -1,0 +1,741 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employees &amp; Salary Structures — Suryodaya Castings | Haazri</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5b6ae76f36fcf99b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#515F74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E3FC',
+        'light-on-secondary-container': '#57657A',
+        'light-tertiary': '#633300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#854600',
+        'light-on-tertiary-container': '#FFBF8C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E2D8D2',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF2EB',
+        'light-surface-container': '#F6ECE6',
+        'light-surface-container-high': '#F0E6E0',
+        'light-surface-container-highest': '#EAE1DA',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#342F2B',
+        'light-inverse-on-surface': '#F9EFE8',
+        'light-inverse-primary': '#FFB59F',
+        'light-present': '#006D30',
+        'light-on-present': '#FFFFFF',
+        'light-present-container': '#C5FFCA',
+        'light-on-present-container': '#00210A',
+        'light-halfday': '#9B4500',
+        'light-on-halfday': '#FFFFFF',
+        'light-halfday-container': '#FFDBCA',
+        'light-on-halfday-container': '#331200',
+        'light-absent': '#B91C1C',
+        'light-on-absent': '#FFFFFF',
+        'light-absent-container': '#FFDAD6',
+        'light-on-absent-container': '#410002',
+        'light-leave': '#7331DF',
+        'light-on-leave': '#FFFFFF',
+        'light-leave-container': '#EBDDFF',
+        'light-on-leave-container': '#250059',
+        'light-holiday': '#006A63',
+        'light-on-holiday': '#FFFFFF',
+        'light-holiday-container': '#B2FFF5',
+        'light-on-holiday-container': '#00201D',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#B9C7DF',
+        'dark-on-secondary': '#233144',
+        'dark-secondary-container': '#3C4A5E',
+        'dark-on-secondary-container': '#ABB9D1',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#854600',
+        'dark-on-tertiary-container': '#FFBF8C',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130F',
+        'dark-on-background': '#EAE1DA',
+        'dark-surface': '#17130F',
+        'dark-surface-dim': '#17130F',
+        'dark-surface-bright': '#3E3834',
+        'dark-surface-container-lowest': '#110D0A',
+        'dark-surface-container-low': '#1F1B17',
+        'dark-surface-container': '#231F1B',
+        'dark-surface-container-high': '#2E2925',
+        'dark-surface-container-highest': '#393430',
+        'dark-on-surface': '#EAE1DA',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#EAE1DA',
+        'dark-inverse-on-surface': '#342F2B',
+        'dark-inverse-primary': '#A53C19',
+        'dark-present': '#79DB8D',
+        'dark-on-present': '#003916',
+        'dark-present-container': '#005323',
+        'dark-on-present-container': '#95F8A7',
+        'dark-halfday': '#FFB68E',
+        'dark-on-halfday': '#532200',
+        'dark-halfday-container': '#763300',
+        'dark-on-halfday-container': '#FFDBCA',
+        'dark-absent': '#FFB4AB',
+        'dark-on-absent': '#690005',
+        'dark-absent-container': '#93000B',
+        'dark-on-absent-container': '#FFDAD6',
+        'dark-leave': '#D3BBFF',
+        'dark-on-leave': '#3F008D',
+        'dark-leave-container': '#5B00C5',
+        'dark-on-leave-container': '#EBDDFF',
+        'dark-holiday': '#51DBCE',
+        'dark-on-holiday': '#003733',
+        'dark-holiday-container': '#00504A',
+        'dark-on-holiday-container': '#B2FFF5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Company Header -->
+    <header class="sticky top-0 z-30 bg-light-primary-container text-light-on-primary border-b border-light-primary">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center border border-light-on-primary-container/30">
+              <span class="material-symbols-outlined text-title-md text-light-on-primary" aria-hidden="true">fact_check</span>
+            </div>
+            <div>
+              <div class="font-headline text-title-md text-light-on-primary leading-tight" data-design-text-token="title-md">Suryodaya Castings</div>
+              <div class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Demo Industrial Estate, Shed 14</div>
+            </div>
+          </div>
+
+          <nav aria-label="Primary" class="flex items-center gap-gutter-xs self-end">
+            <a href="#attendance" class="px-gutter-md py-gutter-sm rounded-t-md text-light-on-primary-container hover:text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+              Attendance
+            </a>
+            <a href="#payroll" class="px-gutter-md py-gutter-sm rounded-t-md text-light-on-primary-container hover:text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+              Payroll
+            </a>
+            <a href="#employees" aria-current="page" class="px-gutter-md py-gutter-sm rounded-t-md bg-light-surface text-light-primary font-body text-label-lg" data-design-text-token="label-lg">
+              Employees
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-on-primary-container/30 text-light-on-primary font-body text-body-sm" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+            <span>Company Admin</span>
+          </span>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded border border-light-on-primary-container/40 text-light-on-primary hover:bg-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Sign out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status Notice Bar -->
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">event_repeat</span>
+          <p class="font-body text-body-sm" data-design-text-token="body-sm">
+            Effective-month rule: Salary or statutory updates apply from the selected effective month and never alter past locked payrolls.
+          </p>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EPF ceiling ₹15,000 · ESIC ceiling ₹21,000</span>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Header & Actions -->
+      <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-md">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Employees &amp; Salary Structures</h1>
+            <span id="roster-count-badge" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">10 ACTIVE</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Manage worker master records, monthly gross split, EPF/ESIC eligibility, and verified bank &amp; Aadhaar details.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="auditor-mask-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[40px] rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span id="mask-icon" class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">visibility</span>
+            <span id="mask-label" data-design-text-token="label-lg">Admin Full View</span>
+          </button>
+
+          <button id="add-worker-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[40px] rounded bg-light-primary hover:bg-light-primary-container text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Add Worker</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4-Card KPI Summary Strip -->
+      <section class="grid grid-cols-4 gap-gutter-md" aria-label="Workforce and statutory summary">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Active Workforce</span>
+          <span id="kpi-workers" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">10</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 Skilled · 4 Semi · 2 Unskilled</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Monthly Gross Commitment</span>
+          <span id="kpi-gross" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹1,90,500</span>
+          <span id="kpi-avg" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Avg ₹19,050 / worker</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">EPF Covered (12% / 12%)</span>
+          <span id="kpi-epf" class="font-headline text-headline-md text-light-present tabular-nums" data-design-text-token="headline-md">10 / 10</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Capped at ₹15,000 basic wage</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ESIC Covered (0.75% / 3.25%)</span>
+          <span id="kpi-esic" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">7 / 10</span>
+          <span id="kpi-esic-sub" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">3 exempt (&gt; ₹21,000 gross)</span>
+        </article>
+      </section>
+
+      <!-- Filter & Search Bar -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="relative flex-1 min-w-[260px] max-w-md">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="worker-search" type="search" placeholder="Search by worker name, ID (W01), role, or UAN..." class="w-full min-h-[40px] pl-10 pr-gutter-md rounded border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter workers">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-gutter-md py-gutter-xs rounded bg-light-primary-container text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change">All (10)</button>
+          <button type="button" data-filter="esic-eligible" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">ESIC Eligible (7)</button>
+          <button type="button" data-filter="esic-exempt" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">ESIC Exempt (3)</button>
+          <button type="button" data-filter="skilled" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change">Skilled (4)</button>
+        </div>
+      </section>
+
+      <!-- Workers & Salary Structures Table -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant font-body text-label-md">
+                <th class="py-gutter-sm px-gutter-md">Worker</th>
+                <th class="py-gutter-sm px-gutter-md text-right">Monthly Gross</th>
+                <th class="py-gutter-sm px-gutter-md">Salary Split (Basic / HRA / Allow)</th>
+                <th class="py-gutter-sm px-gutter-md">EPF (12%)</th>
+                <th class="py-gutter-sm px-gutter-md">ESIC (0.75%)</th>
+                <th class="py-gutter-sm px-gutter-md">Bank &amp; Aadhaar / UAN</th>
+                <th class="py-gutter-sm px-gutter-md text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="workers-tbody" class="divide-y divide-light-outline-variant font-body text-body-md">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Privacy & Compliance Footnote -->
+      <section class="bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">shield_lock</span>
+          <p class="font-body text-body-sm" data-design-text-token="body-sm">
+            Role-based privacy: Company Admin sees and edits full Aadhaar &amp; bank numbers; Auditor Portal automatically masks both to last 4 digits.
+          </p>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Effective: Dec 2026 / Jan 2027</span>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add / Edit Worker & Salary Structure Modal -->
+  <div id="worker-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md w-full max-w-2xl max-h-[90vh] overflow-y-auto flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between bg-light-surface-container-low">
+        <div>
+          <h2 id="modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Edit Worker &amp; Salary Structure</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Updates apply from the selected effective month without altering locked payrolls.</p>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close modal" class="w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="worker-form" class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Identity -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-surface border-b border-light-outline-variant pb-gutter-xs">1. Worker Identity &amp; Role</h3>
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">Worker ID</span>
+              <input id="f-id" type="text" required class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface">
+            </label>
+            <label class="col-span-2 flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">Full Name</span>
+              <input id="f-name" type="text" required class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
+            </label>
+            <label class="col-span-2 flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">Designation</span>
+              <input id="f-role" type="text" required class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">Skill Grade</span>
+              <select id="f-skill" class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
+                <option value="Skilled">Skilled</option>
+                <option value="Semi-skilled">Semi-skilled</option>
+                <option value="Unskilled">Unskilled</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Salary Structure -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+            <h3 class="font-headline text-title-md text-light-on-surface">2. Monthly Salary Structure</h3>
+            <span id="f-gross-preview" class="font-mono text-mono-md text-light-primary tabular-nums">Gross: ₹0</span>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">Effective Month</span>
+              <select id="f-effective" class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-body text-body-sm text-light-on-surface">
+                <option value="Jan 2027">Jan 2027 (Next)</option>
+                <option value="Dec 2026">Dec 2026 (Draft)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">Basic (₹)</span>
+              <input id="f-basic" type="number" min="0" step="100" required class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm tabular-nums text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">HRA (₹)</span>
+              <input id="f-hra" type="number" min="0" step="100" required class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm tabular-nums text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">Allowances (₹)</span>
+              <input id="f-allow" type="number" min="0" step="100" required class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm tabular-nums text-light-on-surface">
+            </label>
+          </div>
+
+          <!-- Statutory Auto-Check -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <label class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface">
+                <input id="f-epf" type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+                <span>EPF Eligible (12% capped at ₹15k)</span>
+              </label>
+              <span id="f-esic-status" class="px-gutter-sm py-0.5 rounded font-mono text-mono-sm border">ESIC Auto-Check</span>
+            </div>
+            <span id="f-statutory-est" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">EE Ded: ₹0 / mo</span>
+          </div>
+        </div>
+
+        <!-- Bank & KYC -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-surface border-b border-light-outline-variant pb-gutter-xs">3. Bank &amp; Statutory KYC</h3>
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">Bank &amp; Account No.</span>
+              <input id="f-bank" type="text" required class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">Aadhaar Number</span>
+              <input id="f-aadhaar" type="text" required class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface-variant">EPF UAN</span>
+              <input id="f-uan" type="text" required class="min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface">
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <button id="modal-cancel-btn" type="button" class="px-gutter-md py-gutter-xs min-h-[40px] rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-lg py-gutter-xs min-h-[40px] rounded bg-light-primary hover:bg-light-primary-container text-light-on-primary font-body text-label-lg">Save Structure</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" hidden class="fixed bottom-6 right-6 z-50 bg-light-inverse-surface text-light-on-primary px-gutter-md py-gutter-sm rounded-md flex items-center gap-gutter-sm border border-light-outline">
+    <span class="material-symbols-outlined text-title-md text-light-present-container" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" class="font-body text-body-md">Saved salary structure.</span>
+  </div>
+
+  <script>
+    (function () {
+      const workers = [
+        { id: 'W01', name: 'Ramesh Kale', role: 'Furnace Operator', skill: 'Skilled', basic: 15000, hra: 6000, allow: 3000, epf: true, bank: 'SBI 30918474821', aadhaar: '4128 9910 3412', uan: '100948210411', effective: 'Dec 2026' },
+        { id: 'W02', name: 'Sunita Pawar', role: 'Core Maker', skill: 'Semi-skilled', basic: 11500, hra: 4600, allow: 2400, epf: true, bank: 'HDFC 501002937742', aadhaar: '6821 4401 9082', uan: '100948210412', effective: 'Dec 2026' },
+        { id: 'W03', name: 'Imran Shaikh', role: 'Moulding Lead', skill: 'Skilled', basic: 14000, hra: 5500, allow: 2500, epf: true, bank: 'ICICI 00391821903', aadhaar: '5510 3284 7719', uan: '100948210413', effective: 'Dec 2026' },
+        { id: 'W04', name: 'Vikas Jadhav', role: 'Fettling & Grinding', skill: 'Semi-skilled', basic: 11000, hra: 4400, allow: 2100, epf: true, bank: 'BOI 05121011006630', aadhaar: '7902 1183 4510', uan: '100948210414', effective: 'Dec 2026' },
+        { id: 'W05', name: 'Lata Gaikwad', role: 'Quality Inspector', skill: 'Skilled', basic: 14500, hra: 5800, allow: 2700, epf: true, bank: 'SBI 30918473319', aadhaar: '3491 7720 8821', uan: '100948210415', effective: 'Dec 2026' },
+        { id: 'W06', name: 'Mohan Yelve', role: 'Helper (Foundry)', skill: 'Unskilled', basic: 10000, hra: 3500, allow: 1500, epf: true, bank: 'BOM 60291838814', aadhaar: '9120 4451 6034', uan: '100948210416', effective: 'Dec 2026' },
+        { id: 'W07', name: 'Farida Khan', role: 'Packing & Dispatch', skill: 'Semi-skilled', basic: 10500, hra: 4000, allow: 2000, epf: true, bank: 'Axis 918010045502', aadhaar: '4481 9023 1178', uan: '100948210417', effective: 'Dec 2026' },
+        { id: 'W08', name: 'Dinesh More', role: 'Shot Blasting', skill: 'Semi-skilled', basic: 12000, hra: 4800, allow: 2200, epf: true, bank: 'SBI 30918479047', aadhaar: '6630 1294 5509', uan: '100948210418', effective: 'Dec 2026' },
+        { id: 'W09', name: 'Asha Bhosale', role: 'Helper (Sorting)', skill: 'Unskilled', basic: 9500, hra: 3500, allow: 1500, epf: true, bank: 'Canara 110048292198', aadhaar: '8812 5539 7401', uan: '100948210419', effective: 'Dec 2026' },
+        { id: 'W10', name: 'Santosh Patil', role: 'Crane Operator', skill: 'Skilled', basic: 13000, hra: 5000, allow: 2500, epf: true, bank: 'HDFC 501002934410', aadhaar: '2290 6618 3944', uan: '100948210420', effective: 'Dec 2026' }
+      ];
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let isMasked = false;
+      let editingIndex = -1;
+
+      const tbody = document.getElementById('workers-tbody');
+      const searchInput = document.getElementById('worker-search');
+      const maskToggle = document.getElementById('auditor-mask-toggle');
+      const maskIcon = document.getElementById('mask-icon');
+      const maskLabel = document.getElementById('mask-label');
+
+      const modal = document.getElementById('worker-modal');
+      const form = document.getElementById('worker-form');
+
+      function formatINR(num) {
+        return '₹' + Number(num).toLocaleString('en-IN');
+      }
+
+      function maskString(str) {
+        const clean = str.trim();
+        const last4 = clean.slice(-4);
+        return '•••• ' + last4;
+      }
+
+      function maskAadhaar(str) {
+        const last4 = str.trim().slice(-4);
+        return '•••• •••• ' + last4;
+      }
+
+      function computeGross(w) {
+        return w.basic + w.hra + w.allow;
+      }
+
+      function updateKPIs() {
+        const totalWorkers = workers.length;
+        const totalGross = workers.reduce((s, w) => s + computeGross(w), 0);
+        const avgGross = Math.round(totalGross / totalWorkers);
+        const epfCount = workers.filter(w => w.epf).length;
+        const esicCount = workers.filter(w => computeGross(w) <= 21000).length;
+        const esicExempt = totalWorkers - esicCount;
+
+        document.getElementById('roster-count-badge').textContent = `${totalWorkers} ACTIVE`;
+        document.getElementById('kpi-workers').textContent = totalWorkers;
+        document.getElementById('kpi-gross').textContent = formatINR(totalGross);
+        document.getElementById('kpi-avg').textContent = `Avg ${formatINR(avgGross)} / worker`;
+        document.getElementById('kpi-epf').textContent = `${epfCount} / ${totalWorkers}`;
+        document.getElementById('kpi-esic').textContent = `${esicCount} / ${totalWorkers}`;
+        document.getElementById('kpi-esic-sub').textContent = `${esicExempt} exempt (> ₹21,000 gross)`;
+      }
+
+      function renderTable() {
+        const q = searchQuery.toLowerCase();
+        const filtered = workers.filter(w => {
+          const gross = computeGross(w);
+          if (activeFilter === 'esic-eligible' && gross > 21000) return false;
+          if (activeFilter === 'esic-exempt' && gross <= 21000) return false;
+          if (activeFilter === 'skilled' && w.skill !== 'Skilled') return false;
+          if (q && !`${w.id} ${w.name} ${w.role} ${w.uan}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        tbody.innerHTML = filtered.map(w => {
+          const idx = workers.indexOf(w);
+          const gross = computeGross(w);
+          const epfWage = Math.min(w.basic, 15000);
+          const epfAmt = w.epf ? Math.round(epfWage * 0.12) : 0;
+          const esicEligible = gross <= 21000;
+          const esicAmt = esicEligible ? Math.ceil(gross * 0.0075) : 0;
+          const bankDisplay = isMasked ? maskString(w.bank) : w.bank;
+          const aadhaarDisplay = isMasked ? maskAadhaar(w.aadhaar) : w.aadhaar;
+
+          return `
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <td class="py-gutter-sm px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-xs py-0.5 rounded bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">${w.id}</span>
+                  <div>
+                    <div class="font-body text-label-lg text-light-on-surface">${w.name}</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">${w.role} · ${w.skill}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-sm px-gutter-md text-right">
+                <div class="font-headline text-title-md text-light-on-surface tabular-nums">${formatINR(gross)}</div>
+                <div class="font-mono text-mono-sm text-light-on-surface-variant">Eff. ${w.effective}</div>
+              </td>
+              <td class="py-gutter-sm px-gutter-md">
+                <div class="font-mono text-mono-sm text-light-on-surface tabular-nums">${formatINR(w.basic)} / ${formatINR(w.hra)} / ${formatINR(w.allow)}</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant">Basic · HRA · Allowances</div>
+              </td>
+              <td class="py-gutter-sm px-gutter-md">
+                ${w.epf
+                  ? `<span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded bg-light-present-container text-light-on-present-container border border-light-present font-mono text-mono-sm tabular-nums">YES · ${formatINR(epfAmt)}</span>`
+                  : `<span class="inline-flex items-center px-gutter-xs py-0.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm">OPTED OUT</span>`
+                }
+              </td>
+              <td class="py-gutter-sm px-gutter-md">
+                ${esicEligible
+                  ? `<span class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded bg-light-present-container text-light-on-present-container border border-light-present font-mono text-mono-sm tabular-nums">YES · ${formatINR(esicAmt)}</span>`
+                  : `<span class="inline-flex items-center px-gutter-xs py-0.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm">EXEMPT &gt;21k</span>`
+                }
+              </td>
+              <td class="py-gutter-sm px-gutter-md">
+                <div class="font-mono text-mono-sm text-light-on-surface tabular-nums">${bankDisplay}</div>
+                <div class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">UID ${aadhaarDisplay}</div>
+              </td>
+              <td class="py-gutter-sm px-gutter-md text-right">
+                <button type="button" data-edit-idx="${idx}" class="edit-worker-btn inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-primary font-body text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                  <span>Edit</span>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.edit-worker-btn').forEach(btn => {
+          btn.addEventListener('click', () => openModal(Number(btn.dataset.editIdx)));
+        });
+      }
+
+      function updateModalCalculations() {
+        const basic = Number(document.getElementById('f-basic').value) || 0;
+        const hra = Number(document.getElementById('f-hra').value) || 0;
+        const allow = Number(document.getElementById('f-allow').value) || 0;
+        const epfChecked = document.getElementById('f-epf').checked;
+        const gross = basic + hra + allow;
+        const esicEligible = gross <= 21000;
+
+        document.getElementById('f-gross-preview').textContent = `Gross: ${formatINR(gross)}`;
+        const esicBadge = document.getElementById('f-esic-status');
+        if (esicEligible) {
+          esicBadge.textContent = 'ESIC Eligible (≤ ₹21,000)';
+          esicBadge.className = 'px-gutter-sm py-0.5 rounded font-mono text-mono-sm border bg-light-present-container text-light-on-present-container border-light-present';
+        } else {
+          esicBadge.textContent = 'ESIC Exempt (> ₹21,000)';
+          esicBadge.className = 'px-gutter-sm py-0.5 rounded font-mono text-mono-sm border bg-light-surface-container text-light-on-surface-variant border-light-outline-variant';
+        }
+
+        const epfDed = epfChecked ? Math.round(Math.min(basic, 15000) * 0.12) : 0;
+        const esicDed = esicEligible ? Math.ceil(gross * 0.0075) : 0;
+        document.getElementById('f-statutory-est').textContent = `EE Ded: ${formatINR(epfDed + esicDed)} / mo`;
+      }
+
+      function openModal(idx) {
+        editingIndex = idx;
+        if (idx >= 0) {
+          const w = workers[idx];
+          document.getElementById('modal-title').textContent = `Edit ${w.id} · ${w.name}`;
+          document.getElementById('f-id').value = w.id;
+          document.getElementById('f-name').value = w.name;
+          document.getElementById('f-role').value = w.role;
+          document.getElementById('f-skill').value = w.skill;
+          document.getElementById('f-effective').value = 'Jan 2027';
+          document.getElementById('f-basic').value = w.basic;
+          document.getElementById('f-hra').value = w.hra;
+          document.getElementById('f-allow').value = w.allow;
+          document.getElementById('f-epf').checked = w.epf;
+          document.getElementById('f-bank').value = w.bank;
+          document.getElementById('f-aadhaar').value = w.aadhaar;
+          document.getElementById('f-uan').value = w.uan;
+        } else {
+          document.getElementById('modal-title').textContent = 'Add Worker & Salary Structure';
+          document.getElementById('f-id').value = `W${String(workers.length + 1).padStart(2, '0')}`;
+          document.getElementById('f-name').value = '';
+          document.getElementById('f-role').value = '';
+          document.getElementById('f-skill').value = 'Semi-skilled';
+          document.getElementById('f-effective').value = 'Jan 2027';
+          document.getElementById('f-basic').value = 11000;
+          document.getElementById('f-hra').value = 4400;
+          document.getElementById('f-allow').value = 2100;
+          document.getElementById('f-epf').checked = true;
+          document.getElementById('f-bank').value = '';
+          document.getElementById('f-aadhaar').value = '';
+          document.getElementById('f-uan').value = `1009482104${workers.length + 11}`;
+        }
+        updateModalCalculations();
+        modal.hidden = false;
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 3200);
+      }
+
+      ['f-basic', 'f-hra', 'f-allow', 'f-epf'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateModalCalculations);
+        document.getElementById(id).addEventListener('change', updateModalCalculations);
+      });
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const updated = {
+          id: document.getElementById('f-id').value.trim(),
+          name: document.getElementById('f-name').value.trim(),
+          role: document.getElementById('f-role').value.trim(),
+          skill: document.getElementById('f-skill').value,
+          effective: document.getElementById('f-effective').value,
+          basic: Number(document.getElementById('f-basic').value) || 0,
+          hra: Number(document.getElementById('f-hra').value) || 0,
+          allow: Number(document.getElementById('f-allow').value) || 0,
+          epf: document.getElementById('f-epf').checked,
+          bank: document.getElementById('f-bank').value.trim(),
+          aadhaar: document.getElementById('f-aadhaar').value.trim(),
+          uan: document.getElementById('f-uan').value.trim()
+        };
+        if (editingIndex >= 0) {
+          workers[editingIndex] = updated;
+          showToast(`Updated ${updated.id} (${updated.name}) effective ${updated.effective}.`);
+        } else {
+          workers.push(updated);
+          showToast(`Added ${updated.id} (${updated.name}) to active roster.`);
+        }
+        closeModal();
+        updateKPIs();
+        renderTable();
+      });
+
+      document.getElementById('add-worker-btn').addEventListener('click', () => openModal(-1));
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+
+      searchInput.addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderTable();
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(c => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'filter-chip px-gutter-md py-gutter-xs rounded bg-light-primary-container text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'filter-chip px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change ease-state-change';
+          });
+          renderTable();
+        });
+      });
+
+      maskToggle.addEventListener('click', () => {
+        isMasked = !isMasked;
+        maskToggle.setAttribute('aria-pressed', isMasked ? 'true' : 'false');
+        maskIcon.textContent = isMasked ? 'visibility_off' : 'visibility';
+        maskLabel.textContent = isMasked ? 'Auditor Masked View' : 'Admin Full View';
+        renderTable();
+      });
+
+      updateKPIs();
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>
