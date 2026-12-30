@@ -11,7 +11,7 @@ export const COOKIE = 'haazri_session';
 export type User = {
   id: number; email: string; name: string; must_change: boolean; role: 'admin' | 'auditor';
   access_from: string | null; access_to: string | null; expires_on: string | null;
-  company_id: number; company_name: string; place: string; color: string; settings: CompanySettings;
+  company_id: number; company_name: string; place: string; settings: CompanySettings;
 };
 export const hashToken = (t: string) => createHash('sha256').update(t).digest('hex');
 

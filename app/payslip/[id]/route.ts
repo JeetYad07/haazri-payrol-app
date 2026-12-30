@@ -1,6 +1,7 @@
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { canSee, currentUser } from '@/lib/auth';
 import { forCompany } from '@/lib/db';
+import { BRAND } from '@/lib/brand';
 import { amount, monthName } from '@/lib/format';
 import { loadLocked } from '@/lib/store';
 
@@ -21,7 +22,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   pdf.setTitle(`Payslip ${p.code} ${monthName(found.month)}`);
   const page = pdf.addPage([595, 460]);
   const font = await pdf.embedFont(StandardFonts.Helvetica), bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(user.color.slice(i, i + 2), 16) / 255);
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(BRAND.slice(i, i + 2), 16) / 255);
   // The built-in PDF fonts only cover Latin characters.
   const safe = (t: string) => t.replace(/[^\x20-\x7e]/g, '?');
   const put = (t: string, x: number, y: number, o: { size?: number; strong?: boolean; white?: boolean; right?: boolean } = {}) => {
@@ -48,6 +49,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   put(`Employer also contributes: PF Rs ${amount(p.employerPf)}, ESI Rs ${amount(p.employerEsi)}. Not deducted from your pay.`, 40, 135, { size: 9.5 });
   if (found.corrected) put(`Corrected after approval. Net pay was first approved as Rs ${amount(original.net)}.`, 40, 115, { size: 9.5, strong: true });
   put('Demo payslip with fictional data.', 40, 40, { size: 9 });
+  put('Generated with Haazri', 555, 40, { size: 9, right: true });
   return new Response(Buffer.from(await pdf.save()), { headers: {
     'content-type': 'application/pdf', 'cache-control': 'private, no-store',
     'content-disposition': `inline; filename="payslip-${found.month.slice(0, 7)}-${p.code.replace(/[^\w-]/g, '')}.pdf"` } });

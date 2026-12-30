@@ -6,7 +6,7 @@ try{
  const o=await np();await o.goto(B+'/owner');ok('panel needs sign-in',o.url().endsWith('/owner/login'));
  await login(o,'/owner/login','admin@suryodaya.example','demo-admin');await o.waitForSelector('text=incorrect');ok('client admin refused at owner login',true);
  await login(o,'/owner/login','owner@haazri.example','demo-owner');await o.waitForSelector('h1:text("Companies")');
- await o.click('button:text("Add company")');await o.fill('[name=company]','Client Demo Works');await o.fill('[name=place]','Demo Road');await o.check('[name=color][value="#1e3a7b"]');await o.fill('[name=name]','Client Owner');await o.fill('[name=email]','client@demo.example');await o.click('button:text("Create company")');
+ await o.click('button:text("Add company")');await o.fill('[name=company]','Client Demo Works');await o.fill('[name=place]','Demo Road');await o.fill('[name=name]','Client Owner');await o.fill('[name=email]','client@demo.example');await o.click('button:text("Create company")');
  const temp=(await o.locator('dialog[open] [role=status]').innerText()).match(/password (\S+) \(/)[1];
  await o.screenshot({path:out+'/owner-added.png'});await o.keyboard.press('Escape');ok('pop-up closes',await o.locator('dialog[open]').count()===0);await o.screenshot({path:out+'/owner.png',fullPage:true});
  const c=await np();await c.goto(B+'/admin/login');ok('sign-in page names no companies',!/suryodaya|neelam/i.test(await c.content()));
@@ -14,12 +14,8 @@ try{
  await c.fill('[name=current]',temp);await c.fill('[name=next]','my-own-password');await c.fill('[name=again]','my-own-passworD');await c.click('button.primary');await c.waitForSelector('text=do not match');await c.fill('[name=current]',temp);await c.fill('[name=next]','my-own-password');await c.fill('[name=again]','my-own-password');await c.click('button.primary');await c.waitForURL('**/attendance');
  const h=await c.content();ok('client sees only their company',h.includes('Client Demo Works')&&!/Suryodaya|Neelam|Ramesh/.test(h));
  await c.goto(B+'/employees');await c.locator('[name=name]').fill('First Worker');await c.fill('[name=code]','W01');await c.fill('[name=trade]','Helper');await c.locator('[name=rate]').first().fill('600');await c.click('button:text("Add worker")');await c.waitForSelector('text=First Worker added.');
- const look=()=>c.evaluate(()=>[getComputedStyle(document.querySelector('.top')).backgroundColor,getComputedStyle(document.querySelector('.page').parentElement).backgroundColor].join());
- await c.goto(B+'/settings');const was=await look();ok('new company has its chosen colour',was.startsWith('rgb(30, 58, 123)'),was);
- await c.check('[name=color][value="#9d1f5f"]');const seen=await look();ok('picked colour previews on the whole page',seen.startsWith('rgb(157, 31, 95)')&&seen.split(',').slice(3).join()!==was.split(',').slice(3).join(),seen);
- await c.click('nav a:text("Workers")');await c.waitForURL('**/employees');ok('unsaved colour is dropped',await look()===was);
- await c.goto(B+'/settings');await c.check('[name=color][value="#9d1f5f"]');await c.click('button:text("Save settings")');await c.waitForSelector('text=Settings saved');ok('saved colour stays picked',await c.isChecked('[name=color][value="#9d1f5f"]')&&await look()===seen);
- await c.goto(B+'/attendance');ok('saved colour is used on other pages',await look()===seen);
+ const look=()=>c.evaluate(()=>getComputedStyle(document.querySelector('.top')).backgroundColor);await c.goto(B+'/settings');ok('every company uses the Haazri blue',await look()==='rgb(29, 79, 168)',await look());
+ ok('no colour to choose',await c.locator('[name=color]').count()===0&&await o.locator('[name=color]').count()===0);await c.click('button:text("Save settings")');await c.waitForSelector('text=Settings saved');ok('settings save without a colour',true);
  await c.goto(B+'/settings');await c.click('summary');const a=c.locator('details');await a.locator('[name=name]').fill('New Auditor');await a.locator('[name=email]').fill('aud@demo.example');await a.locator('[name=from]').fill('2026-11-01');await a.locator('[name=to]').fill('2026-12-31');await a.locator('[name=expires_on]').fill('2030-01-31');await a.locator('button').click();
  await a.locator('text=temporary password').waitFor();ok('client can add an auditor',true);
  await c.goto(B+'/owner');ok('client cannot open the panel',c.url().endsWith('/owner/login'));

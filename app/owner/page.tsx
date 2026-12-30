@@ -1,29 +1,26 @@
-import type { CSSProperties } from 'react';
 import { addCompany, ownerSignOut, removeRates, resetPassword, saveRates, setActive } from '@/app/owner/actions';
 import { ActionForm } from '@/components/action-form';
-import { ColorPicker } from '@/components/color-picker';
 import { Dialog } from '@/components/dialog';
 import { Icon } from '@/components/icon';
 import { Stat } from '@/components/stat';
 import { RateTable } from '@/components/rate-table';
-import { COLORS } from '@/lib/colors';
 import { monthName, thisMonth } from '@/lib/format';
 import { panel, requireOwner } from '@/lib/owner';
 import { currentAndNext, loadRates } from '@/lib/rates';
 
-type Company = { id: number; name: string; place: string; color: string; active: boolean; since: string; workers: number };
+type Company = { id: number; name: string; place: string; active: boolean; since: string; workers: number };
 type Login = { id: number; company_id: number; email: string; name: string; role: string };
 export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const owner = await requireOwner();
   const showRates = (await searchParams).tab === 'rates';
-  const companies: Company[] = (await panel.query(`SELECT c.id, c.name, c.place, c.color, c.active, to_char(c.created_at AT TIME ZONE 'Asia/Kolkata', 'DD Mon YYYY') AS since, COALESCE(w.workers, 0) AS workers
+  const companies: Company[] = (await panel.query(`SELECT c.id, c.name, c.place, c.active, to_char(c.created_at AT TIME ZONE 'Asia/Kolkata', 'DD Mon YYYY') AS since, COALESCE(w.workers, 0) AS workers
     FROM company c LEFT JOIN panel_worker_counts() w ON w.company_id = c.id ORDER BY c.id`)).rows;
   const logins: Login[] = (await panel.query('SELECT id, company_id, email, name, role FROM app_user ORDER BY role, id')).rows;
   const rates = await loadRates(panel);
   const now = currentAndNext(rates)[0];
   const num = (name: string, label: string, value: number) => <label>{label}<input name={name} type="number" step="0.01" min="0" defaultValue={value} required /></label>;
   return (
-    <div style={{ '--cloth': '#1d4fa8' } as CSSProperties}>
+    <div>
       <header className="top"><span className="logo"><Icon name="building" /></span><div><strong>Haazri owner panel</strong><span>Multi-company administration</span></div>
         <nav aria-label="Main"><a href="/owner" aria-current={showRates ? undefined : 'page'}>Companies</a><a href="/owner?tab=rates" aria-current={showRates ? 'page' : undefined}>PF and ESI rates</a></nav>
         <form action={ownerSignOut}><a href="/owner/password" title="Profile and security"><Icon name="user" /><span>{owner.name}</span></a><button>Sign out</button></form></header>
@@ -50,7 +47,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
               <ActionForm action={addCompany} button="Create company">
                 <label>Company name<input name="company" required maxLength={120} /></label>
                 <label>Address<input name="place" required maxLength={120} /></label>
-                <ColorPicker value={COLORS[0][0]} />
                 <label>Admin&apos;s name<input name="name" required maxLength={120} /></label>
                 <label>Admin&apos;s email<input name="email" type="email" required maxLength={120} /></label>
               </ActionForm></Dialog></div></div>
