@@ -65,9 +65,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
   const groups = [...Map.groupBy(payments.filter((p) => !p.cancelled), (p) => [p.method, p.reference, p.paid_on].join('|')).values()].filter((g) => g.length > 1);
   const grouped = new Set(groups.flat().map((p) => p.id));
   const single = payments.filter((p) => !grouped.has(p.id));
-  const paymentTable = (list: typeof payments) => <div className="scroll"><table className="ledger">
+  const paymentTable = (list: typeof payments) => <div className="scroll"><table className="ledger cards">
     <thead><tr><th scope="col">Worker</th><th scope="col">Amount</th><th scope="col">Method</th><th scope="col">Reference</th><th scope="col">Paid on</th><th scope="col">Status</th></tr></thead>
-    <tbody>{list.map((p) => <tr key={p.id} className={p.cancelled ? 'cancelled' : undefined}><th scope="row">{p.name}</th><td>{amount(p.amount)}</td><td>{p.method}</td><td>{p.reference}</td><td>{dayName(p.paid_on)}</td><td>{status('payment', p)}</td></tr>)}</tbody>
+    <tbody>{list.map((p) => <tr key={p.id} className={p.cancelled ? 'cancelled' : undefined}><th scope="row">{p.name}</th><td className="main" data-label="Amount">{amount(p.amount)}</td><td data-label="Method">{p.method}</td><td data-label="Reference">{p.reference}</td><td data-label="Paid on">{dayName(p.paid_on)}</td><td className="full" data-label="Status">{status('payment', p)}</td></tr>)}</tbody>
   </table></div>;
   const paidOn = <label>Paid on<input name="paid_on" type="date" defaultValue={today()} max={today()} required /></label>;
   const unpaid = rows.filter((r) => r.pay.net > r.paid), settled = rows.filter((r) => r.pay.net <= r.paid);
@@ -103,11 +103,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           <tbody>{rows.map((r) => (
             <tr key={r.pay.code}><th scope="row">{r.pay.name}<small>{r.pay.code}, {r.pay.trade}</small></th>
               <td data-label="Rate">{amount(r.pay.rate)}<small>per {r.pay.payType === 'daily' ? 'day' : 'month'}</small></td><td data-label="Paid days">{r.pay.payableDays}</td><td data-label="OT hours">{r.pay.otMinutes / 60}</td>
-              <td data-label="Earned">{amount(r.pay.earned)}</td><td data-label="Overtime">{amount(r.pay.overtime)}</td><td data-label="Gross"><b>{amount(r.pay.gross)}</b></td><td data-label="PF">{amount(r.pay.pf)}</td><td data-label="ESI">{amount(r.pay.esi)}</td><td data-label="Net pay"><b>{amount(r.pay.net)}</b>{r.pay.net !== r.original.net && <small>was {amount(r.original.net)}</small>}</td>
+              <td data-label="Earned">{amount(r.pay.earned)}</td><td data-label="Overtime">{amount(r.pay.overtime)}</td><td data-label="Gross"><b>{amount(r.pay.gross)}</b></td><td data-label="PF">{amount(r.pay.pf)}</td><td data-label="ESI">{amount(r.pay.esi)}</td><td className="main" data-label="Net pay"><b>{amount(r.pay.net)}</b>{r.pay.net !== r.original.net && <small>was {amount(r.original.net)}</small>}</td>
               {run ? <><td data-label="Paid">{amount(r.paid)}</td><td data-label="Difference">{difference(r.pay.net, r.paid)}</td><td data-label="Payslip"><a href={`/payslip/${r.itemId}`}>PDF</a></td></>
                 : <td data-label="Blank days" className={r.missing ? 'bad' : ''}>{r.missing}</td>}</tr>))}
           </tbody>
-          <tfoot><tr><th scope="row">Total</th><td /><td /><td /><td data-label="Earned">{amount(total((r) => r.pay.earned))}</td><td data-label="Overtime">{amount(total((r) => r.pay.overtime))}</td><td data-label="Gross">{amount(total((r) => r.pay.gross))}</td><td data-label="PF">{amount(dues[0].worker)}</td><td data-label="ESI">{amount(dues[1].worker)}</td><td data-label="Net pay">{amount(net)}</td>
+          <tfoot><tr><th scope="row">Total</th><td /><td /><td /><td data-label="Earned">{amount(total((r) => r.pay.earned))}</td><td data-label="Overtime">{amount(total((r) => r.pay.overtime))}</td><td data-label="Gross">{amount(total((r) => r.pay.gross))}</td><td data-label="PF">{amount(dues[0].worker)}</td><td data-label="ESI">{amount(dues[1].worker)}</td><td className="main" data-label="Net pay">{amount(net)}</td>
             {run ? <><td data-label="Paid">{amount(paid)}</td><td data-label="Difference">{net === paid && rows.some((r) => r.pay.net !== r.paid) ? <span className="bad">See rows</span> : difference(net, paid)}</td><td /></> : <td data-label="Blank days">{missing}</td>}</tr></tfoot>
         </table>
       </div>
@@ -120,9 +120,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       </section>}
 
       {!run && <section><h2>PF and ESI due</h2>
-        <div className="scroll"><table className="ledger">
+        <div className="scroll"><table className="ledger cards">
           <thead><tr><th scope="col">Fund</th><th scope="col">From workers</th><th scope="col">From employer</th><th scope="col">Total due</th>{run && <><th scope="col">Deposited</th><th scope="col">Difference</th></>}</tr></thead>
-          <tbody>{dues.map((d) => <tr key={d.kind}><th scope="row">{d.kind}</th><td>{amount(d.worker)}</td><td>{amount(d.employer)}</td><td><b>{amount(d.worker + d.employer)}</b></td>{run && <><td>{amount(d.deposited)}</td><td>{difference(d.worker + d.employer, d.deposited)}</td></>}</tr>)}</tbody>
+          <tbody>{dues.map((d) => <tr key={d.kind}><th scope="row">{d.kind}</th><td data-label="From workers">{amount(d.worker)}</td><td data-label="From employer">{amount(d.employer)}</td><td className="main" data-label="Total due"><b>{amount(d.worker + d.employer)}</b></td>{run && <><td>{amount(d.deposited)}</td><td>{difference(d.worker + d.employer, d.deposited)}</td></>}</tr>)}</tbody>
         </table></div>
       </section>}
 
@@ -145,9 +145,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
             </ActionForm></details>}
         </section>; })}</div>
         {deposits.length > 0 && <section><h2>Deposits made</h2>
-          <div className="scroll"><table className="ledger deposits">
+          <div className="scroll"><table className="ledger deposits cards">
             <thead><tr><th scope="col">Fund</th><th scope="col">Amount</th><th scope="col">Challan number</th><th scope="col">Deposited on</th><th scope="col">Status</th></tr></thead>
-            <tbody>{deposits.map((d) => <tr key={d.id} className={d.cancelled ? 'cancelled' : undefined}><th scope="row">{d.kind}</th><td>{amount(d.amount)}</td><td>{d.reference}</td><td>{dayName(d.paid_on)}</td><td>{status('deposit', d)}</td></tr>)}</tbody>
+            <tbody>{deposits.map((d) => <tr key={d.id} className={d.cancelled ? 'cancelled' : undefined}><th scope="row">{d.kind}</th><td className="main" data-label="Amount">{amount(d.amount)}</td><td data-label="Challan number">{d.reference}</td><td data-label="Deposited on">{dayName(d.paid_on)}</td><td className="full" data-label="Status">{status('deposit', d)}</td></tr>)}</tbody>
           </table></div></section>}
       </>}
 
@@ -176,11 +176,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       {run && tab === 'corrections' && <>
         <section><h2>Corrections made</h2>
           {corrections.length ? <>
-        <div className="scroll"><table className="ledger corrections">
+        <div className="scroll"><table className="ledger corrections cards">
           <thead><tr><th scope="col">Worker</th><th scope="col">What changed</th><th scope="col">Gross</th><th scope="col">Net pay</th><th scope="col">Reason</th><th scope="col">By</th></tr></thead>
           <tbody>{corrections.map((c) => <tr key={c.id}><th scope="row">{c.after.name}</th>
-            <td>{dayName(c.change.day)}: {c.change.kind === 'pay' ? `pay from this date ${rupees(c.change.amount)}` : `${MARKS[c.change.mark]}${c.change.ot ? `, ${c.change.ot / 60} h overtime` : ''}`}</td>
-            <td>{amount(c.before.gross)} to {amount(c.after.gross)}</td><td>{amount(c.before.net)} to <b>{amount(c.after.net)}</b></td><td className="wrap">{c.reason}</td><td>{c.by}<small>{onDay(c.at)}</small></td></tr>)}</tbody>
+            <td className="full" data-label="What changed">{dayName(c.change.day)}: {c.change.kind === 'pay' ? `pay from this date ${rupees(c.change.amount)}` : `${MARKS[c.change.mark]}${c.change.ot ? `, ${c.change.ot / 60} h overtime` : ''}`}</td>
+            <td data-label="Gross">{amount(c.before.gross)} to {amount(c.after.gross)}</td><td data-label="Net pay">{amount(c.before.net)} to <b>{amount(c.after.net)}</b></td><td className="wrap" data-label="Reason">{c.reason}</td><td data-label="By">{c.by}<small>{onDay(c.at)}</small></td></tr>)}</tbody>
         </table></div>
           </> : <p>None. The figures are as approved.</p>}
         </section>

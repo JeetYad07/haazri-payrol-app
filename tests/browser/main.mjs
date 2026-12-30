@@ -60,6 +60,10 @@ async function other(){
 async function mobile(){
  const c=await b.newContext();const l=await c.newPage();await l.setViewportSize({width:1440,height:900});await l.goto(B+'/login');await l.screenshot({path:out+'/login.png'});
  const p=await login('/admin/login','admin@neelam.example','demo-admin',{viewport:{width:390,height:844}});await p.waitForSelector('.day');await p.screenshot({path:out+'/mobile.png'});
+ await p.setViewportSize({width:360,height:740});const wide=[],tiny=[];
+ for(const u of ['/attendance','/payroll?month='+mon(-1),...['wages','payments','funds','corrections'].map(x=>`/payroll?month=${mon(-2)}&tab=${x}`),'/employees','/settings','/password']){await p.goto(B+u);await p.waitForLoadState('networkidle');
+  const r=await p.evaluate(()=>{document.querySelectorAll('main details').forEach(d=>{d.removeAttribute('name');d.open=true;});const seen=e=>e.getBoundingClientRect().height>0;return{w:document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('.scroll')].some(e=>e.scrollWidth>e.clientWidth+1),t:[...document.querySelectorAll('a,button,summary,select,input')].filter(e=>seen(e)&&e.getBoundingClientRect().height<40).map(e=>e.innerText||e.name)};});if(r.w)wide.push(u);if(r.t.length)tiny.push(u+' '+r.t[0]);}
+ ok('no page scrolls sideways on a small phone',!wide.length,wide.join());ok('everything is easy to tap on a phone',!tiny.length,tiny.join());await p.setViewportSize({width:390,height:844});
  await p.goto(`${B}/payroll?month=${mon(-2)}`);await p.screenshot({path:out+'/mobile-wages.png'});ok('payroll fits a phone',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('.cards').scrollWidth<=innerWidth));
  ok('no sideways overflow on phone',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 }

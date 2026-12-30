@@ -107,6 +107,7 @@ export function Muster({ month, today, weeklyOff, editable, locked, workers }: {
             <button aria-label="Next day" disabled={day === days.at(-1) || day >= today} onClick={() => setDay(days[days.indexOf(day) + 1])}>›</button>
             {editable && <button onClick={() => fill(day)}>{weekday(day) === weeklyOff ? 'Fill blanks as weekly off' : 'Fill blanks as present'}</button>}
           </div>
+          <p className="key">{KEYS.map((m) => <span key={m}><b className={`m-${m}`}>{m}</b> {MARKS[m]}</span>)}</p>
           <ul>{workers.filter((w) => employedOn(w, day)).map((w) => {
             const e = get(w, day);
             return <li key={w.id}><div>{w.name}<small>{w.code}, {w.trade}</small></div>

@@ -99,7 +99,6 @@ input, select { width: 100%; min-height: 42px; padding: .4rem .65rem; border: 1p
 .signin-form .form { margin: 1.5rem 0; }
 
 @media (max-width: 720px) {
-  .top form { margin-left: 0; order: 2; } .top nav { order: 3; width: 100%; } .top nav a { padding: .6rem .7rem; }
   .signin { grid-template-columns: 1fr; } .cover { border-right: 0; border-bottom: 10px solid #701420; } .cover-grid div:nth-child(n+4) { display: none; }
   .day-head h2 { font-size: 1.15rem; } .muster tbody th, .muster thead th:first-child { min-width: 130px; }
 }
@@ -132,11 +131,6 @@ summary { cursor: pointer; padding: .5rem 0; font-weight: 600; color: var(--clot
 @media (max-width: 720px) {
   .tabs a { padding: .65rem .7rem; } .totals { gap: .9rem 2rem; }
   .each li { grid-template-columns: 1fr 1fr; } .each li > div { grid-column: 1 / -1; }
-  .cards, .cards tbody, .cards tfoot, .cards tr, .cards caption { display: block; } .cards thead, .cards td:empty { display: none; }
-  .cards tr { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
-  .cards th, .cards td, .cards tfoot > tr > * { border: 0; padding: .15rem 0; } .cards tbody th, .cards tfoot th { display: block; font-size: 1.1rem; position: static; }
-  .cards td { display: flex; justify-content: flex-end; align-items: baseline; gap: .4rem; } .cards td::before { content: attr(data-label); margin-right: auto; color: var(--soft); font-weight: 400; }
-  .cards td small { display: inline; } .cards tfoot { border-top: 2px solid var(--ink); }
 }
 .ledger th:last-child:not(:first-child) { text-align: left; } .ledger.cards th:last-child:not(:first-child) { text-align: right; }
 
@@ -153,3 +147,40 @@ summary { cursor: pointer; padding: .5rem 0; font-weight: 600; color: var(--clot
 .tabs ~ .funds section { margin-top: 1.75rem; }
 .sum { margin: .75rem 0; } .sum div { display: flex; justify-content: space-between; padding: .35rem 0; } .sum dd { margin: 0; }
 .sum .line { border-top: 1px solid var(--ink); font-weight: 700; }
+.key { display: flex; flex-wrap: wrap; gap: .2rem 1rem; color: var(--soft); font-size: .92rem; }
+
+/* Phones: records become compact blocks, controls are easy to tap, nothing scrolls sideways except the month register. */
+@media (max-width: 720px) {
+  .top { gap: 0 .75rem; padding-top: .6rem; }
+  .top > div { flex: 1 1 0; min-width: 0; padding-bottom: .5rem; } .top strong { font-size: 1.15rem; } .top div span { display: block; font-size: .8rem; }
+  .top form { order: 2; gap: .6rem; padding-bottom: .5rem; } .top form button { min-height: 44px; padding: .35rem .7rem; }
+  .top form a { max-width: 96px; line-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top nav { order: 3; width: 100%; } .top nav a { flex: 1 1 auto; text-align: center; padding: .65rem .3rem; }
+  .page { padding-top: 1.25rem; } h1 { font-size: 1.9rem; }
+  .month h1 { margin-right: auto; } .month a { width: 44px; height: 44px; }
+  summary { padding: .7rem 0; } button { min-height: 44px; } input, select { min-height: 46px; }
+  .form { max-width: none; } .form-end > button { width: 100%; } .login .form { flex: 1 1 100%; }
+
+  .bar { margin: .75rem 0; } .switch { width: 100%; } .switch button { flex: 1; }
+  .day-head h2 { flex: 1; text-align: center; } .day-head > button:nth-of-type(-n+2) { width: 44px; padding: 0; font-size: 1.4rem; } .day-head > button:nth-of-type(3) { width: 100%; }
+  .day li { display: grid; grid-template-columns: 1fr auto; gap: .5rem; } .day li > div:first-child { min-width: 0; } .day label { grid-area: 1 / 2; } .day input { width: 64px; }
+  .picks { grid-column: 1 / -1; } .picks button { flex: 1; width: auto; }
+  .savebar .primary { flex: 1; }
+
+  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; margin: 1rem 0; } .totals div:first-child { grid-column: 1 / -1; } .totals dd:nth-of-type(1) { font-size: 1.4rem; } .totals div:first-child dd:nth-of-type(1) { font-size: 1.8rem; }
+  .tabs { gap: 0; } .tabs a { flex: 1 1 auto; text-align: center; padding: .75rem .3rem; font-size: .95rem; }
+
+  .ledger.cards { display: block; min-width: 0; } .cards tbody, .cards tfoot, .cards caption { display: block; } .cards thead, .cards td:empty { display: none; }
+  .cards tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem .75rem; padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+  .cards.corrections tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ledger.cards tr > * { display: block; border: 0; padding: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+  .ledger.cards tr > th { grid-column: 1 / 3; font-size: 1.1rem; position: static; }
+  .cards td::before { content: attr(data-label); display: block; color: var(--soft); font-size: .8rem; font-weight: 400; }
+  .ledger.cards tr > .main { grid-area: 1 / 3; text-align: right; font-size: 1.1rem; font-weight: 700; } .ledger.cards tr > .full { grid-column: 1 / -1; }
+  .cards td > a { display: inline-block; padding: .55rem 1.5rem .55rem 0; } .cards td details { min-width: 0; } .cards td summary { padding: .6rem 0; }
+  .cards td[data-label=Status]::before { content: none; }
+  .cards tfoot tr { border-top: 2px solid var(--ink); border-bottom: 0; }
+
+  .cover { padding: 1.1rem 1.25rem; gap: .8rem; } .cover-line { font-size: 1.35rem; max-width: none; } .cover-grid div:nth-child(n+3) { display: none; } .signin { align-content: start; min-height: 0; }
+  .signin-form a, .narrow a { display: inline-block; padding: .65rem 0; } .narrow { margin-top: 0; }
+}
