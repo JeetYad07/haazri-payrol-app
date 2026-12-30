@@ -13,9 +13,9 @@ export default async function Page() {
   return (
     <>
       <h1>Workers</h1>
-      <div className="scroll"><table className="ledger">
+      <div className="scroll"><table className="ledger cards">
         <thead><tr><th scope="col">Worker</th><th scope="col">Phone</th><th scope="col">Joined</th><th scope="col">Pay in rupees</th><th scope="col">Pay since</th></tr></thead>
-        <tbody>{rows.map((w) => <tr key={w.id}><th scope="row">{w.name}<small>{w.code}, {w.trade}</small></th><td>{w.phone}</td><td>{dayName(w.joined_on)}</td><td>{amount(w.amount)}<small>per {w.pay_type === 'daily' ? 'day' : 'month'}</small></td><td>{dayName(w.effective_from)}</td></tr>)}</tbody>
+        <tbody>{rows.map((w) => <tr key={w.id}><th scope="row">{w.name}<small>{w.code}, {w.trade}</small></th><td data-label="Phone">{w.phone}</td><td data-label="Joined">{dayName(w.joined_on)}</td><td className="main" data-label="Pay in rupees">{amount(w.amount)}<small>per {w.pay_type === 'daily' ? 'day' : 'month'}</small></td><td data-label="Pay since">{dayName(w.effective_from)}</td></tr>)}</tbody>
       </table></div>
       <div className="pair">
         <section><h2>Add a worker</h2><ActionForm action={addWorker} button="Add worker">
