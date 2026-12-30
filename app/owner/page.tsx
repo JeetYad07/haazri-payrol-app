@@ -20,7 +20,7 @@ export default async function Page() {
   const now = currentAndNext(rates)[0];
   const num = (name: string, label: string, value: number) => <label>{label}<input name={name} type="number" step="0.01" min="0" defaultValue={value} required /></label>;
   return (
-    <div style={{ '--cloth': '#9a3412' } as CSSProperties}>
+    <div style={{ '--cloth': '#1d4fa8' } as CSSProperties}>
       <header className="top"><span className="logo"><Icon name="building" /></span><div><strong>Haazri owner panel</strong><span>Client companies</span></div>
         <nav aria-label="Main"><a href="#companies">Companies</a><a href="#rates">PF and ESI rates</a></nav>
         <form action={ownerSignOut}><a href="/owner/password" title="Profile and security"><Icon name="user" /><span>{owner.name}</span></a><button>Sign out</button></form></header>

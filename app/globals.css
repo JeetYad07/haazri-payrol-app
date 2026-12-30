@@ -1,6 +1,6 @@
 /* Layout follows design-ui-ux, with one standard typeface and neutral surfaces. --cloth is the company's own colour. */
 :root {
-  --cloth: #9a3412; --deep: color-mix(in srgb, var(--cloth) 78%, black);
+  --cloth: #1d4fa8; --deep: color-mix(in srgb, var(--cloth) 78%, black);
   --paper: #f6f7f9; --low: #f8f9fb; --mid: #eceef2; --card: #fff; --ink: #1a1f2b; --soft: #566072; --rule: #dde1e8; --line: #858e9d;
   --green: #17693a; --green-bg: #e6f5eb; --amber: #92500a; --amber-bg: #fdf1dc; --red: #b42318; --red-bg: #fdeceb;
   --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
