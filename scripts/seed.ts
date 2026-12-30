@@ -1,4 +1,5 @@
 // Rebuilds the demo with two fictional companies. Months are relative to today so the demo never goes stale.
+import { writeFileSync } from 'node:fs';
 import pg, { OWNER_URL } from '../lib/pg.ts';
 import { hashPassword } from '../lib/password.ts';
 import { approveMonth, COMPANY_DEFAULTS } from '../lib/store.ts';
@@ -66,16 +67,23 @@ for (const c of companies) {
       [id, run, kind, total, `DEMO-${kind}-CHALLAN`, `${previous}-14`]);
   }
 }
+const ownerPassword = starter('demo-owner');
+await db.query("INSERT INTO panel_user (email, name, password_hash) VALUES ('owner@haazri.example', 'Product owner', $1)", [hashPassword(ownerPassword)]);
 if (!local) {
-  for (const [role, name] of [['payroll_app', 'DATABASE_URL'], ['payroll_panel', 'PANEL_URL']]) {
+  const file = process.env.ONLINE_FILE ?? '.env.online', links: string[] = [];
+  for (const [role, name] of [['payroll_app', 'APP_DATABASE_URL'], ['payroll_panel', 'PANEL_DATABASE_URL']]) {
     const password = starter(''), url = new URL(OWNER_URL);
     await db.query(`ALTER ROLE ${role} PASSWORD '${password}'`);
     url.username = role; url.password = password; url.search = '?sslmode=verify-full';
-    logins.push(`${name}=${url}`);
+    // The app uses Neon's connection pooler. Setup and upgrades use the direct address.
+    if (url.hostname.endsWith('.neon.tech')) url.hostname = url.hostname.replace(/^([^.]+?)(-pooler)?\./, '$1-pooler.');
+    links.push(`${name}="${url}"`);
   }
+  // Saved before the commit: if the file cannot be written, nothing is set up and no password is lost.
+  writeFileSync(file, ['# Private. Never share or upload this file.', ...links, '',
+    `# Owner panel   owner@haazri.example   ${ownerPassword}`, ...logins.map((l) => `# ${l}`), ''].join('\n'), { mode: 0o600, flag: 'wx' });
+  console.log(`Passwords and database links are saved in ${file}. Copy them to a password manager.`);
 }
 await db.query('COMMIT');
 await db.end();
-if (!local) console.log(`Save these now. They are shown only once.\n\n${logins.join('\n')}`);
-await import('./migrate.ts');
 console.log(`Demo data ready: ${oldest} approved, ${previous} ready to approve, ${now} in progress.`);

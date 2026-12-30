@@ -18,7 +18,7 @@ const servers = [];
 try {
   for (const g of groups) { g.db = `browser_test_${g.port}`; await admin.query(`DROP DATABASE IF EXISTS ${g.db} WITH (FORCE)`); await admin.query(`CREATE DATABASE ${g.db}`); }
   await Promise.all(groups.map(async (g) => {
-    const env = { OWNER_URL: `postgres://owner@${at}/${g.db}`, DATABASE_URL: `postgres://payroll_app@${at}/${g.db}`, PANEL_URL: `postgres://payroll_panel@${at}/${g.db}` };
+    const env = { OWNER_URL: `postgres://owner@${at}/${g.db}`, APP_DATABASE_URL: `postgres://payroll_app@${at}/${g.db}`, PANEL_DATABASE_URL: `postgres://payroll_panel@${at}/${g.db}` };
     const seeded = await run(['scripts/seed.ts'], env);
     if (seeded.code) throw new Error(seeded.out);
     servers.push(spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(g.port)], { cwd: root, env: { ...process.env, ...env }, stdio: 'ignore' }));

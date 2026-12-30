@@ -12,5 +12,5 @@ services:
     envVars:
       - { key: NODE_VERSION, value: "24" }
       - { key: COOKIE_SECURE, value: "true" }
-      - { key: DATABASE_URL, sync: false }
-      - { key: PANEL_URL, sync: false }
+      - { key: APP_DATABASE_URL, sync: false }
+      - { key: PANEL_DATABASE_URL, sync: false }

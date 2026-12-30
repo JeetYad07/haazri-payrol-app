@@ -4,11 +4,11 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { hashToken } from './auth.ts';
-import pg, { PANEL_URL } from './pg.ts';
+import pg, { onlyAs, PANEL_URL } from './pg.ts';
 
 const store = globalThis as unknown as { panelPool?: Pool };
 /** Connects as a database role that cannot read workers, pay or attendance. */
-export const panel = (store.panelPool ??= new pg.Pool({ connectionString: PANEL_URL, max: 3 }));
+export const panel = (store.panelPool ??= new pg.Pool({ connectionString: onlyAs('payroll_panel', PANEL_URL), max: 3 }));
 export const OWNER_COOKIE = 'haazri_owner';
 export const requireOwner = cache(async (): Promise<{ id: number; name: string }> => {
   const token = (await cookies()).get(OWNER_COOKIE)?.value;
