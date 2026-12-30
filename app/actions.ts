@@ -226,6 +226,7 @@ export async function changePassword(_: Result, form: FormData): Promise<Result>
   if (check === 'blocked') return { ok: false, message: TOO_MANY };
   if (check === 'wrong') return { ok: false, message: 'The current password is incorrect.' };
   if (next.length < 10 || next.length > 200) return { ok: false, message: 'Use at least 10 characters.' };
+  if (next !== form.get('again')) return { ok: false, message: 'The new passwords do not match.' };
   if (next === current) return { ok: false, message: 'Choose a password different from the current one.' };
   await pool.query('SELECT auth_set_password($1, $2, $3)', [user.id, hashPassword(next), hashToken((await cookies()).get(COOKIE)!.value)]);
   redirect('/');

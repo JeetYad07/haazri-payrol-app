@@ -11,7 +11,7 @@ try{
  await o.locator('summary').first().click();await o.screenshot({path:out+'/owner.png',fullPage:true});
  const c=await np();await c.goto(B+'/admin/login');ok('sign-in page names no companies',!/suryodaya|neelam/i.test(await c.content()));
  await login(c,'/admin/login','client@demo.example',temp);await c.waitForURL('**/password');await c.goto(B+'/payroll');ok('temporary password must be changed',c.url().endsWith('/password'));
- await c.fill('[name=current]',temp);await c.fill('[name=next]','my-own-password');await c.click('button.primary');await c.waitForURL('**/attendance');
+ await c.fill('[name=current]',temp);await c.fill('[name=next]','my-own-password');await c.fill('[name=again]','my-own-passworD');await c.click('button.primary');await c.waitForSelector('text=do not match');await c.fill('[name=current]',temp);await c.fill('[name=next]','my-own-password');await c.fill('[name=again]','my-own-password');await c.click('button.primary');await c.waitForURL('**/attendance');
  const h=await c.content();ok('client sees only their company',h.includes('Client Demo Works')&&!/Suryodaya|Neelam|Ramesh/.test(h));
  await c.goto(B+'/employees');await c.locator('[name=name]').fill('First Worker');await c.fill('[name=code]','W01');await c.fill('[name=trade]','Helper');await c.locator('[name=rate]').first().fill('600');await c.click('button:text("Add worker")');await c.waitForSelector('text=First Worker added.');
  await c.goto(B+'/settings');await c.click('summary');const a=c.locator('details');await a.locator('[name=name]').fill('New Auditor');await a.locator('[name=email]').fill('aud@demo.example');await a.locator('[name=from]').fill('2026-11-01');await a.locator('[name=to]').fill('2026-12-31');await a.locator('[name=expires_on]').fill('2030-01-31');await a.locator('button').click();
@@ -26,7 +26,7 @@ try{
  await li.locator('button:text("Reset password")').first().click();await li.locator('text=Temporary password').waitFor();await c.goto(B+'/attendance');ok('reset signs the user out',c.url().endsWith('/login'),c.url());
  const o2=await np();await login(o2,'/owner/login','owner@haazri.example','demo-owner');await o2.waitForSelector('h1:text("Companies")');
  const set=async(x,y,z,msg)=>{await o.fill('[name=current]',x);await o.fill('[name=next]',y);await o.fill('[name=again]',z);await o.click('button.primary');await o.waitForSelector(`text=${msg}`);};
- await o.click('a:text("Product owner")');await o.waitForURL('**/owner/password');await set('not-my-password','new-owner-pass','new-owner-pass','current password is incorrect');ok('wrong current password refused',true);
+ await o.click('a:has-text("Product owner")');await o.waitForURL('**/owner/password');await set('not-my-password','new-owner-pass','new-owner-pass','current password is incorrect');ok('wrong current password refused',true);
  await set('demo-owner','new-owner-pass','new-owner-pasS','do not match');ok('mistyped new password refused',true);
  await set('demo-owner','new-owner-pass','new-owner-pass','Password changed.');await o.screenshot({path:out+'/owner-password.png',fullPage:true});
  await o.goto(B+'/owner');ok('owner stays signed in here',await o.locator('h1:text("Companies")').count()===1);

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Guided 3-Step Payroll Closing Console | Haazri</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0F172A',
+            'ink-muted': '#475569',
+            paper: '#F8FAFC',
+            card: '#FFFFFF',
+            hairline: '#E2E8F0',
+            emerald: '#047857',
+            'emerald-bg': '#ECFDF5',
+            amber: '#B45309',
+            'amber-bg': '#FFFBEB',
+            accent: '#1E293B'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Ledger Header -->
+    <header class="bg-ink text-white border-b border-ink">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-9 h-9 rounded bg-white/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">account_balance</span>
+          </div>
+          <div>
+            <div class="font-bold text-base leading-tight">Suryodaya Castings — Monthly Close</div>
+            <div class="text-xs text-slate-300">December 2026 · 31-day calendar cycle · 10 workers</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="close-pill" class="px-2.5 py-1 rounded bg-amber-bg text-amber font-mono text-xs font-semibold">STEP 1 OF 3 · EXCEPTIONS</span>
+          <button type="button" class="px-3 py-1.5 rounded border border-white/25 text-xs font-medium hover:bg-white/10">Exit Close</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Step Horizontal Stepper -->
+    <div class="bg-card border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-6 py-4 grid grid-cols-3 gap-4" role="tablist" aria-label="Payroll closing steps">
+        <button type="button" data-step="1" aria-selected="true" class="step-btn text-left p-3 rounded-lg border-2 border-ink bg-paper flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-ink text-white font-mono text-xs flex items-center justify-center shrink-0">1</span>
+          <div>
+            <div class="text-sm font-semibold">Resolve Exceptions</div>
+            <div id="step1-sub" class="text-xs text-amber font-medium">2 unmarked attendance days</div>
+          </div>
+        </button>
+
+        <button type="button" data-step="2" aria-selected="false" class="step-btn text-left p-3 rounded-lg border border-hairline bg-card hover:bg-paper flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-hairline text-ink font-mono text-xs flex items-center justify-center shrink-0">2</span>
+          <div>
+            <div class="text-sm font-semibold">Verify Wages &amp; Ledger</div>
+            <div class="text-xs text-ink-muted">Net ₹1,65,300 · Statutory ₹43,350</div>
+          </div>
+        </button>
+
+        <button type="button" data-step="3" aria-selected="false" class="step-btn text-left p-3 rounded-lg border border-hairline bg-card hover:bg-paper flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-hairline text-ink font-mono text-xs flex items-center justify-center shrink-0">3</span>
+          <div>
+            <div class="text-sm font-semibold">Sign Off &amp; Lock</div>
+            <div class="text-xs text-ink-muted">Generate UTR &amp; CA snapshot</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step Content Area -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
+
+      <!-- STEP 1: Resolve Exceptions -->
+      <section id="panel-1" class="flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-bold">Attendance Exceptions for December 2026</h1>
+            <p class="text-sm text-ink-muted">Resolve unmarked days before locking payroll so workers are not short-paid by mistake.</p>
+          </div>
+          <button id="goto-step2" type="button" class="px-4 py-2 rounded-lg bg-ink text-white text-sm font-semibold hover:bg-accent">Continue to Ledger →</button>
+        </div>
+
+        <div id="exceptions-list" class="grid grid-cols-2 gap-4">
+          <article class="exc-card bg-card border border-hairline rounded-lg p-5 flex flex-col gap-4" data-worker="W09">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-paper border border-hairline">W09</span>
+                <h2 class="text-base font-bold mt-1">Asha Bhosale</h2>
+                <p class="text-xs text-ink-muted">Helper (Sorting) · Base ₹14,500/mo</p>
+              </div>
+              <span class="exc-badge px-2 py-0.5 rounded bg-amber-bg text-amber font-mono text-xs">30 DEC UNMARKED</span>
+            </div>
+            <p class="text-sm text-ink-muted text-balance">Unmarked day currently reduces net pay by ₹468. Choose how to record 30 Dec:</p>
+            <div class="flex items-center gap-2">
+              <button type="button" class="resolve-btn flex-1 py-2 rounded border border-emerald text-emerald bg-emerald-bg text-xs font-semibold">Mark Present (+₹468)</button>
+              <button type="button" class="resolve-btn flex-1 py-2 rounded border border-hairline text-ink-muted bg-paper text-xs font-semibold">Confirm Unpaid</button>
+            </div>
+          </article>
+
+          <article class="exc-card bg-card border border-hairline rounded-lg p-5 flex flex-col gap-4" data-worker="W10">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="font-mono text-xs px-2 py-0.5 rounded bg-paper border border-hairline">W10</span>
+                <h2 class="text-base font-bold mt-1">Santosh Patil</h2>
+                <p class="text-xs text-ink-muted">Crane Operator · Base ₹20,500/mo</p>
+              </div>
+              <span class="exc-badge px-2 py-0.5 rounded bg-amber-bg text-amber font-mono text-xs">30 DEC UNMARKED</span>
+            </div>
+            <p class="text-sm text-ink-muted text-balance">Unmarked day currently reduces net pay by ₹661. Choose how to record 30 Dec:</p>
+            <div class="flex items-center gap-2">
+              <button type="button" class="resolve-btn flex-1 py-2 rounded border border-emerald text-emerald bg-emerald-bg text-xs font-semibold">Mark Present (+₹661)</button>
+              <button type="button" class="resolve-btn flex-1 py-2 rounded border border-hairline text-ink-muted bg-paper text-xs font-semibold">Confirm Unpaid</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- STEP 2: Verify Wages & Ledger -->
+      <section id="panel-2" hidden class="flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-bold">Wages &amp; Statutory Accounting Ledger</h1>
+            <p class="text-sm text-ink-muted">Employer PF &amp; ESIC are accounted separately and never deducted from worker take-home pay.</p>
+          </div>
+          <button id="goto-step3" type="button" class="px-4 py-2 rounded-lg bg-ink text-white text-sm font-semibold">Proceed to Sign-Off →</button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+          <div class="bg-card border border-hairline rounded-lg p-4">
+            <div class="text-xs text-ink-muted">Earned Gross</div>
+            <div class="text-2xl font-bold font-mono tabular-nums mt-1">₹1,84,650</div>
+          </div>
+          <div class="bg-card border border-hairline rounded-lg p-4">
+            <div class="text-xs text-ink-muted">Employee Deductions</div>
+            <div class="text-2xl font-bold font-mono tabular-nums mt-1">₹19,350</div>
+          </div>
+          <div class="bg-card border border-hairline rounded-lg p-4">
+            <div class="text-xs text-ink-muted">Net Take-Home</div>
+            <div class="text-2xl font-bold font-mono text-emerald tabular-nums mt-1">₹1,65,300</div>
+          </div>
+          <div class="bg-card border border-hairline rounded-lg p-4">
+            <div class="text-xs text-ink-muted">Total Employer Outlay</div>
+            <div class="text-2xl font-bold font-mono tabular-nums mt-1">₹2,08,650</div>
+          </div>
+        </div>
+
+        <div class="bg-card border border-hairline rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-paper border-b border-hairline text-xs text-ink-muted uppercase">
+              <tr>
+                <th class="py-2.5 px-4">Worker</th>
+                <th class="py-2.5 px-4 text-right">Days</th>
+                <th class="py-2.5 px-4 text-right">Earned</th>
+                <th class="py-2.5 px-4 text-right">EE PF + ESI</th>
+                <th class="py-2.5 px-4 text-right">Net Payable</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline font-mono text-xs tabular-nums">
+              <tr><td class="py-2.5 px-4 font-sans font-medium">W01 · Ramesh Kale</td><td class="py-2.5 px-4 text-right">32.5d</td><td class="py-2.5 px-4 text-right">₹23,226</td><td class="py-2.5 px-4 text-right">₹1,800</td><td class="py-2.5 px-4 text-right font-bold text-emerald">₹22,326</td></tr>
+              <tr><td class="py-2.5 px-4 font-sans font-medium">W02 · Sunita Pawar</td><td class="py-2.5 px-4 text-right">32.0d</td><td class="py-2.5 px-4 text-right">₹17,903</td><td class="py-2.5 px-4 text-right">₹1,515</td><td class="py-2.5 px-4 text-right font-bold text-emerald">₹16,738</td></tr>
+              <tr><td class="py-2.5 px-4 font-sans font-medium">W03 · Imran Shaikh</td><td class="py-2.5 px-4 text-right">32.5d</td><td class="py-2.5 px-4 text-right">₹21,645</td><td class="py-2.5 px-4 text-right">₹1,680</td><td class="py-2.5 px-4 text-right font-bold text-emerald">₹21,165</td></tr>
+              <tr><td class="py-2.5 px-4 font-sans font-medium">W04 · Vikas Jadhav</td><td class="py-2.5 px-4 text-right">32.0d</td><td class="py-2.5 px-4 text-right">₹16,935</td><td class="py-2.5 px-4 text-right">₹1,448</td><td class="py-2.5 px-4 text-right font-bold text-emerald">₹15,487</td></tr>
+              <tr><td class="py-2.5 px-4 font-sans font-medium">W05 · Lata Gaikwad</td><td class="py-2.5 px-4 text-right">35.0d</td><td class="py-2.5 px-4 text-right">₹23,000</td><td class="py-2.5 px-4 text-right">₹1,740</td><td class="py-2.5 px-4 text-right font-bold text-emerald">₹21,260</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STEP 3: Sign Off & Lock -->
+      <section id="panel-3" hidden class="max-w-xl mx-auto w-full bg-card border border-hairline rounded-lg p-6 flex flex-col gap-5">
+        <div>
+          <h1 class="text-xl font-bold">Final Sign-Off &amp; Lock</h1>
+          <p class="text-sm text-ink-muted">Locking freezes December 2026 attendance, rates, and statutory challan liabilities.</p>
+        </div>
+        <div class="bg-paper border border-hairline rounded-lg p-4 flex flex-col gap-2 text-sm">
+          <div class="flex justify-between"><span>Bank NEFT Batch (10 workers)</span><span class="font-mono font-bold">₹1,65,300</span></div>
+          <div class="flex justify-between"><span>EPF Challan (Due 15 Jan)</span><span class="font-mono">₹36,000</span></div>
+          <div class="flex justify-between"><span>ESIC Challan (Due 15 Jan)</span><span class="font-mono">₹7,350</span></div>
+        </div>
+        <button id="final-lock-btn" type="button" class="w-full py-3 rounded-lg bg-emerald text-white font-semibold text-sm hover:opacity-95">Approve &amp; Lock December 2026 Payroll</button>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let resolvedCount = 0;
+
+      function setStep(step) {
+        [1, 2, 3].forEach(n => {
+          document.getElementById(`panel-${n}`).hidden = n !== step;
+        });
+        document.querySelectorAll('.step-btn').forEach(btn => {
+          const active = Number(btn.dataset.step) === step;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = active
+            ? 'step-btn text-left p-3 rounded-lg border-2 border-ink bg-paper flex items-center gap-3'
+            : 'step-btn text-left p-3 rounded-lg border border-hairline bg-card hover:bg-paper flex items-center gap-3';
+        });
+        const pill = document.getElementById('close-pill');
+        pill.textContent = step === 1 ? 'STEP 1 OF 3 · EXCEPTIONS' : step === 2 ? 'STEP 2 OF 3 · LEDGER' : 'STEP 3 OF 3 · SIGN-OFF';
+      }
+
+      document.querySelectorAll('.step-btn').forEach(b => b.addEventListener('click', () => setStep(Number(b.dataset.step))));
+      document.getElementById('goto-step2').addEventListener('click', () => setStep(2));
+      document.getElementById('goto-step3').addEventListener('click', () => setStep(3));
+
+      document.querySelectorAll('.resolve-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.exc-card');
+          const badge = card.querySelector('.exc-badge');
+          if (!card.dataset.done) {
+            card.dataset.done = '1';
+            resolvedCount++;
+          }
+          badge.textContent = 'RESOLVED';
+          badge.className = 'exc-badge px-2 py-0.5 rounded bg-emerald-bg text-emerald font-mono text-xs';
+          document.getElementById('step1-sub').textContent = resolvedCount >= 2 ? 'All exceptions resolved' : `${2 - resolvedCount} unmarked day remaining`;
+        });
+      });
+
+      document.getElementById('final-lock-btn').addEventListener('click', function () {
+        this.textContent = 'December 2026 Payroll Locked ✓';
+        document.getElementById('close-pill').textContent = 'LOCKED · SHA-256 VERIFIED';
+        document.getElementById('close-pill').className = 'px-2.5 py-1 rounded bg-emerald-bg text-emerald font-mono text-xs font-semibold';
+      });
+    })();
+  </script>
+</body>
+</html>
