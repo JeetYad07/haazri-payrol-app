@@ -76,29 +76,48 @@ export async function approve(month: string, _: Result, __: FormData): Promise<R
   });
 }
 
-export async function recordPayment(month: string, _: Result, form: FormData): Promise<Result> {
+const addPayment = 'INSERT INTO payment (company_id, item_id, amount, method, reference, paid_on) VALUES ($1,$2,$3,$4,$5,$6)';
+const recorded = (n: number) => `${n} payment${n === 1 ? '' : 's'} recorded.`;
+
+/** One transfer or cash voucher that covers everyone's remaining pay. */
+export async function payEveryone(month: string, _: Result, form: FormData): Promise<Result> {
   const user = await requireAdmin();
   return attempt(async () => {
-    const who = text(form, 'item', 'a worker');
-    const method = text(form, 'method', 'a payment method');
-    const reference = text(form, 'reference', 'a payment reference');
+    const method = text(form, 'method', 'a payment method'), reference = text(form, 'reference', 'a payment reference');
     const paidOn = pastDate(form, 'paid_on', 'the payment date');
-    const count = await forCompany(user, async (db) => {
+    return recorded(await forCompany(user, async (db) => {
       await holdCompany(db, user.company_id);
       const data = await loadLocked(db, user.company_id, month);
       if (!data) throw new UserError('Approve the payroll before recording payments.');
-      const rows = who === 'all' ? data.rows.filter((r) => r.pay.net > r.paid) : data.rows.filter((r) => String(r.itemId) === who);
+      const rows = data.rows.filter((r) => r.pay.net > r.paid);
       if (!rows.length) throw new UserError('Everyone is already paid for this month.');
-      const typed = who !== 'all' && String(form.get('amount') ?? '').trim() ? paise(form, 'amount', 'Amount') : null;
+      for (const r of rows) await db.query(addPayment, [user.company_id, r.itemId, r.pay.net - r.paid, method, reference, paidOn]);
+      return rows.length;
+    }));
+  });
+}
+
+/** Separate payments. Only workers with a reference filled in are recorded. */
+export async function payEach(month: string, _: Result, form: FormData): Promise<Result> {
+  const user = await requireAdmin();
+  return attempt(async () => {
+    const method = text(form, 'method', 'a payment method'), paidOn = pastDate(form, 'paid_on', 'the payment date');
+    return recorded(await forCompany(user, async (db) => {
+      await holdCompany(db, user.company_id);
+      const data = await loadLocked(db, user.company_id, month);
+      if (!data) throw new UserError('Approve the payroll before recording payments.');
+      const rows = data.rows.filter((r) => String(form.get(`reference-${r.itemId}`) ?? '').trim());
+      if (!rows.length) throw new UserError('Enter the reference for at least one worker.');
+      const used = new Map<string, string>();
       for (const r of rows) {
-        const due = typed ?? r.pay.net - r.paid;
-        if (due <= 0) throw new UserError('This worker is already paid in full.');
-        await db.query('INSERT INTO payment (company_id, item_id, amount, method, reference, paid_on) VALUES ($1,$2,$3,$4,$5,$6)',
-          [user.company_id, r.itemId, due, method, reference, paidOn]);
+        const reference = text(form, `reference-${r.itemId}`, `a shorter reference for ${r.pay.name}`);
+        const other = used.get(reference.toLowerCase());
+        if (other) throw new UserError(`${other} and ${r.pay.name} have the same reference. Check them, or use one transfer for everyone.`);
+        used.set(reference.toLowerCase(), r.pay.name);
+        await db.query(addPayment, [user.company_id, r.itemId, paise(form, `amount-${r.itemId}`, `Amount for ${r.pay.name}`), method, reference, paidOn]);
       }
       return rows.length;
-    });
-    return `${count} payment${count === 1 ? '' : 's'} recorded.`;
+    }));
   });
 }
 

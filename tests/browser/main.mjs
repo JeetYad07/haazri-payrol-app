@@ -18,8 +18,16 @@ async function admin(){
  const foot=()=>p.locator('tfoot td').allInnerTexts(); const before=await foot();
  await p.click('text=Approve and lock payroll');await p.waitForSelector('text=These figures are locked');
  const after=await foot();ok('approved totals equal draft',before.slice(3,9).join()===after.slice(3,9).join(),before+' | '+after);
- const sec=p.locator('section',{hasText:'Record salary payment'}).last();await sec.locator('[name=reference]').fill('TEST-1');await sec.locator('button').click();
- await p.waitForSelector('text=10 payments recorded.');ok('net now matches paid',(await p.locator('tfoot .good').count())===1);
+ ok('fresh month says not paid yet',/Not paid yet[\s\S]*Not deposited yet/.test(await p.innerText('.totals')));
+ await p.click('.tabs a:text("PF and ESI")');const pf=p.locator('.funds section').first();await pf.locator('summary').click();const want=(await pf.locator('.line dd').innerText()).replace(/,/g,'');
+ ok('deposit amount is filled in',await pf.locator('[name=amount]').inputValue()===want);await pf.locator('[name=reference]').fill('CH-1');await pf.locator('button').click();await pf.locator('text=PF deposit recorded.').waitFor();
+ ok('PF shows as deposited',(await pf.innerText()).includes('Deposited')&&await pf.locator('.good').count()===2&&await pf.locator('[name=amount]').inputValue()==='');await p.screenshot({path:out+'/funds.png',fullPage:true});
+ await p.click('.tabs a:text("Payments")');const each=p.locator('details',{hasText:'Separate payment for each worker'});await each.locator('summary').first().click();
+ const refs=each.locator('[name^=reference-]');await refs.nth(0).fill('UPI-1');await refs.nth(1).fill('upi-1');await each.locator('button').click();await each.locator('text=have the same reference').waitFor();ok('repeated reference refused',true);
+ await each.locator('[name^=reference-]').nth(0).fill('UPI-1');await each.locator('[name^=reference-]').nth(1).fill('UPI-2');await each.locator('button').click();await each.locator('text=2 payments recorded.').waitFor();ok('separate payments keep their own references',await p.locator('td:text-is("UPI-1")').count()===1&&await p.locator('td:text-is("UPI-2")').count()===1);
+ const bulk=p.locator('details',{hasText:'One transfer for everyone'});await bulk.locator('summary').click();await bulk.locator('[name=reference]').fill('TEST-1');await bulk.locator('button').click();await p.waitForSelector('text=8 payments recorded.');
+ ok('one transfer shows as one line',(await p.locator('.group > summary').innerText()).includes('8 workers'));ok('summary says paid in full',(await p.innerText('.totals')).includes('Paid in full'));await p.screenshot({path:out+'/payments.png',fullPage:true});
+ await p.click('.tabs a:text("Wages")');await p.waitForSelector('tfoot');ok('net now matches paid',(await p.locator('tfoot .good').count())===1);
  await p.goto(`${B}/attendance?month=${mon(-1)}`);ok('approved month not editable',await p.locator('.muster tbody button:not(:disabled)').count()===0);
  await p.goto(`${B}/payroll?month=${mon(-2)}`);await p.screenshot({path:out+'/locked.png',fullPage:true});
  const href=await p.locator('a:text("PDF")').first().getAttribute('href');const r=await p.request.get(B+href);ok('payslip pdf',r.headers()['content-type']==='application/pdf');
@@ -34,7 +42,7 @@ async function admin(){
  const q=await login('/login','auditor@suryodaya.example','demo-audit');await q.waitForURL('**/payroll');
  await q.goto(`${B}/payroll?month=${mon(-2)}`);const af=await q.locator('tfoot td').allInnerTexts();ok('auditor sees the same totals',af.join()===adminFoot.join(),af+' | '+adminFoot);
  ok('auditor sees the unpaid salary',await q.locator('tbody .bad').count()>0);
- await q.click('summary');ok('auditor sees payment references',await q.locator('text=DEMO-NEFT-').count()===8);
+ await q.click('.tabs a:text("Payments")');await q.waitForSelector('text=DEMO-NEFT-');ok('auditor sees payment references',await q.locator('text=DEMO-NEFT-').count()===8);
  ok('auditor has no forms',await q.locator('main form').count()===0);await q.screenshot({path:out+'/auditor.png'});
  for(const u of ['/employees','/settings']){await q.goto(B+u);ok('auditor refused '+u,q.url().endsWith('/payroll'),q.url());}
  await q.goto(`${B}/payroll?month=${mon(0)}`);ok('auditor cannot open other months',!(await q.locator('h1').innerText()).includes(new Intl.DateTimeFormat('en',{month:'long'}).format(d)));
@@ -52,6 +60,7 @@ async function other(){
 async function mobile(){
  const c=await b.newContext();const l=await c.newPage();await l.setViewportSize({width:1440,height:900});await l.goto(B+'/login');await l.screenshot({path:out+'/login.png'});
  const p=await login('/admin/login','admin@neelam.example','demo-admin',{viewport:{width:390,height:844}});await p.waitForSelector('.day');await p.screenshot({path:out+'/mobile.png'});
+ await p.goto(`${B}/payroll?month=${mon(-2)}`);await p.screenshot({path:out+'/mobile-wages.png'});ok('payroll fits a phone',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('.cards').scrollWidth<=innerWidth));
  ok('no sideways overflow on phone',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 }
 const res=await Promise.allSettled([admin(),other(),mobile()]);

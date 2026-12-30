@@ -114,7 +114,42 @@ summary { cursor: pointer; padding: .5rem 0; font-weight: 600; color: var(--clot
 .login { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; border-bottom: 1px solid var(--rule); padding: .4rem 0; }
 .login .form { margin: 0; }
 .form-end p { overflow-wrap: anywhere; }
-.cancelled > :not(:last-child), .struck { text-decoration: line-through; color: var(--soft); }
-.ledger details { text-align: left; min-width: 210px; } .ledger summary, .deposits summary { padding: 0; font-weight: 400; }
+.cancelled > :not(:last-child) { text-decoration: line-through; color: var(--soft); }
+.ledger details { text-align: left; min-width: 210px; } .ledger summary { padding: 0; font-weight: 400; }
 .ledger .wrap { white-space: normal; min-width: 180px; } .corrections td { text-align: left; } .corrections thead th { text-align: left; }
 .muster .fixed { outline: 2px dashed var(--ink); outline-offset: -4px; }
+
+.totals { display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; margin: 1.25rem 0 1.75rem; }
+.totals dt { color: var(--soft); } .totals dd { margin: 0; } .totals dd:nth-of-type(1) { font-size: 1.6rem; font-weight: 700; font-stretch: 85%; line-height: 1.2; }
+.tabs { display: flex; gap: .25rem; border-bottom: 2px solid var(--rule); overflow-x: auto; }
+.tabs a { padding: .65rem 1rem; color: var(--ink); text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.tabs a:hover { background: var(--shade); } .tabs a[aria-current] { border-color: var(--cloth); color: var(--cloth); font-weight: 650; }
+.tabs :focus-visible { outline-offset: -3px; }
+.tabs ~ section { margin-top: 1.75rem; }
+.group { border-bottom: 1px solid var(--rule); max-width: 860px; } .group summary span { display: block; padding-left: 1.1rem; color: var(--soft); font-weight: 400; }
+.form.wide { max-width: 760px; } .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.each { list-style: none; margin: 0; padding: 0; } .each li { display: grid; grid-template-columns: 1.3fr 1fr 1.6fr; gap: .5rem 1rem; align-items: end; padding: .7rem 0; border-top: 1px solid var(--rule); font-weight: 600; }
+@media (max-width: 720px) {
+  .tabs a { padding: .65rem .7rem; } .totals { gap: .9rem 2rem; }
+  .each li { grid-template-columns: 1fr 1fr; } .each li > div { grid-column: 1 / -1; }
+  .cards, .cards tbody, .cards tfoot, .cards tr, .cards caption { display: block; } .cards thead, .cards td:empty { display: none; }
+  .cards tr { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+  .cards th, .cards td, .cards tfoot > tr > * { border: 0; padding: .15rem 0; } .cards tbody th, .cards tfoot th { display: block; font-size: 1.1rem; position: static; }
+  .cards td { display: flex; justify-content: flex-end; align-items: baseline; gap: .4rem; } .cards td::before { content: attr(data-label); margin-right: auto; color: var(--soft); font-weight: 400; }
+  .cards td small { display: inline; } .cards tfoot { border-top: 2px solid var(--ink); }
+}
+.ledger th:last-child:not(:first-child) { text-align: left; } .ledger.cards th:last-child:not(:first-child) { text-align: right; }
+
+.wait { color: var(--amber); font-weight: 600; }
+.choice { max-width: 760px; border: 1px solid var(--rule); border-radius: 4px; margin-top: .75rem; }
+.choice > summary { list-style: none; position: relative; padding: .85rem 3rem .85rem 1.1rem; color: var(--ink); font-size: 1.05rem; }
+.choice > summary::-webkit-details-marker { display: none; }
+.choice > summary::after { content: '+'; position: absolute; right: 1.1rem; top: .55rem; font-size: 1.5rem; font-weight: 400; color: var(--cloth); }
+.choice[open] > summary::after { content: '−'; } .choice > summary:hover { background: var(--shade); } .choice > summary small { font-size: .92rem; }
+.choice[open] { border-color: var(--ink); } .choice[open] > summary { border-bottom: 1px solid var(--rule); }
+.choice > .form { margin: 0; padding: 1.1rem; }
+.now { margin: 0; padding: .6rem .8rem; background: var(--shade); border-left: 4px solid var(--cloth); }
+.funds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 4rem; max-width: 960px; }
+.tabs ~ .funds section { margin-top: 1.75rem; }
+.sum { margin: .75rem 0; } .sum div { display: flex; justify-content: space-between; padding: .35rem 0; } .sum dd { margin: 0; }
+.sum .line { border-top: 1px solid var(--ink); font-weight: 700; }
